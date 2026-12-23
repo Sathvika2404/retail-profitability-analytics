@@ -1,0 +1,1009 @@
+{
+  "generated_by": "python/run_pipeline.py",
+  "source": "SQLBI Contoso Data Generator V2, ready-to-use CSV, 100K orders (MIT)",
+  "data_profile": {
+    "order_lines": 223974,
+    "orders": 93470,
+    "customers_with_orders": 52189,
+    "products": 2517,
+    "stores_incl_online": 74,
+    "first_order_date": "2016-05-18",
+    "last_order_date": "2025-12-31",
+    "currencies": 5
+  },
+  "totals_all_years": {
+    "net_sales_usd": 218814471.71,
+    "gross_profit_usd": 122332211.29,
+    "discounts_usd": 13787070.95,
+    "units": 703621
+  },
+  "kpi_by_year": [
+    {
+      "year": 2016,
+      "is_full_year": false,
+      "net_sales": 5678106.35,
+      "gross_sales": 6045914.72,
+      "discounts": 367808.37,
+      "cogs": 2496209.01,
+      "gross_profit": 3181897.34,
+      "gross_margin_pct": 0.56038,
+      "discount_rate": 0.060836,
+      "orders": 2111,
+      "units": 15886,
+      "avg_order_value": 2689.77,
+      "units_per_order": 7.5253,
+      "net_sales_yoy": null,
+      "gross_profit_yoy": null,
+      "orders_yoy": null
+    },
+    {
+      "year": 2017,
+      "is_full_year": true,
+      "net_sales": 10182548.7,
+      "gross_sales": 10848496.33,
+      "discounts": 665947.63,
+      "cogs": 4471609.33,
+      "gross_profit": 5710939.37,
+      "gross_margin_pct": 0.560856,
+      "discount_rate": 0.061386,
+      "orders": 3632,
+      "units": 26312,
+      "avg_order_value": 2803.57,
+      "units_per_order": 7.2445,
+      "net_sales_yoy": 0.7933,
+      "gross_profit_yoy": 0.794822,
+      "orders_yoy": 0.720512
+    },
+    {
+      "year": 2018,
+      "is_full_year": true,
+      "net_sales": 13784590.07,
+      "gross_sales": 14638347.16,
+      "discounts": 853757.08,
+      "cogs": 6097796.82,
+      "gross_profit": 7686793.26,
+      "gross_margin_pct": 0.557637,
+      "discount_rate": 0.058323,
+      "orders": 4783,
+      "units": 35583,
+      "avg_order_value": 2882.0,
+      "units_per_order": 7.4395,
+      "net_sales_yoy": 0.353747,
+      "gross_profit_yoy": 0.345977,
+      "orders_yoy": 0.316905
+    },
+    {
+      "year": 2019,
+      "is_full_year": true,
+      "net_sales": 25815538.81,
+      "gross_sales": 27441971.77,
+      "discounts": 1626432.96,
+      "cogs": 11407933.38,
+      "gross_profit": 14407605.43,
+      "gross_margin_pct": 0.558098,
+      "discount_rate": 0.059268,
+      "orders": 9208,
+      "units": 70047,
+      "avg_order_value": 2803.6,
+      "units_per_order": 7.6072,
+      "net_sales_yoy": 0.872782,
+      "gross_profit_yoy": 0.874332,
+      "orders_yoy": 0.925152
+    },
+    {
+      "year": 2020,
+      "is_full_year": true,
+      "net_sales": 17743747.78,
+      "gross_sales": 18877037.45,
+      "discounts": 1133289.67,
+      "cogs": 7849103.26,
+      "gross_profit": 9894644.52,
+      "gross_margin_pct": 0.557641,
+      "discount_rate": 0.060035,
+      "orders": 6534,
+      "units": 48870,
+      "avg_order_value": 2715.6,
+      "units_per_order": 7.4793,
+      "net_sales_yoy": -0.312672,
+      "gross_profit_yoy": -0.313235,
+      "orders_yoy": -0.2904
+    },
+    {
+      "year": 2021,
+      "is_full_year": true,
+      "net_sales": 16366682.39,
+      "gross_sales": 17390656.12,
+      "discounts": 1023973.73,
+      "cogs": 7197198.75,
+      "gross_profit": 9169483.64,
+      "gross_margin_pct": 0.560253,
+      "discount_rate": 0.058881,
+      "orders": 6693,
+      "units": 50130,
+      "avg_order_value": 2445.34,
+      "units_per_order": 7.4899,
+      "net_sales_yoy": -0.077608,
+      "gross_profit_yoy": -0.073288,
+      "orders_yoy": 0.024334
+    },
+    {
+      "year": 2022,
+      "is_full_year": true,
+      "net_sales": 24495022.65,
+      "gross_sales": 26019389.11,
+      "discounts": 1524366.46,
+      "cogs": 10789275.51,
+      "gross_profit": 13705747.13,
+      "gross_margin_pct": 0.559532,
+      "discount_rate": 0.058586,
+      "orders": 9756,
+      "units": 73930,
+      "avg_order_value": 2510.76,
+      "units_per_order": 7.5779,
+      "net_sales_yoy": 0.496639,
+      "gross_profit_yoy": 0.494713,
+      "orders_yoy": 0.457642
+    },
+    {
+      "year": 2023,
+      "is_full_year": true,
+      "net_sales": 43831054.46,
+      "gross_sales": 46597575.38,
+      "discounts": 2766520.93,
+      "cogs": 19342273.05,
+      "gross_profit": 24488781.4,
+      "gross_margin_pct": 0.558708,
+      "discount_rate": 0.05937,
+      "orders": 19145,
+      "units": 144806,
+      "avg_order_value": 2289.43,
+      "units_per_order": 7.5636,
+      "net_sales_yoy": 0.789386,
+      "gross_profit_yoy": 0.786753,
+      "orders_yoy": 0.962382
+    },
+    {
+      "year": 2024,
+      "is_full_year": true,
+      "net_sales": 31639690.92,
+      "gross_sales": 33631448.47,
+      "discounts": 1991757.54,
+      "cogs": 13942544.08,
+      "gross_profit": 17697146.84,
+      "gross_margin_pct": 0.559334,
+      "discount_rate": 0.059223,
+      "orders": 15899,
+      "units": 120004,
+      "avg_order_value": 1990.04,
+      "units_per_order": 7.5479,
+      "net_sales_yoy": -0.278144,
+      "gross_profit_yoy": -0.277337,
+      "orders_yoy": -0.169548
+    },
+    {
+      "year": 2025,
+      "is_full_year": true,
+      "net_sales": 29277489.59,
+      "gross_sales": 31110706.17,
+      "discounts": 1833216.58,
+      "cogs": 12888317.23,
+      "gross_profit": 16389172.36,
+      "gross_margin_pct": 0.559787,
+      "discount_rate": 0.058926,
+      "orders": 15709,
+      "units": 118053,
+      "avg_order_value": 1863.74,
+      "units_per_order": 7.515,
+      "net_sales_yoy": -0.074659,
+      "gross_profit_yoy": -0.073909,
+      "orders_yoy": -0.01195
+    }
+  ],
+  "category_2025": [
+    {
+      "category": "Computers",
+      "net_sales_2025": 10431630.03,
+      "gross_profit_2025": 5883604.11,
+      "gross_margin_2025": 0.564016,
+      "share_of_sales_2025": 0.356302,
+      "share_of_profit_2025": 0.358993,
+      "discount_rate_2025": 0.059283,
+      "net_sales_2024": 11395492.46,
+      "net_sales_yoy": -0.084583,
+      "gross_profit_yoy": -0.078991,
+      "margin_change_pts": 0.003424
+    },
+    {
+      "category": "Cell phones",
+      "net_sales_2025": 5720855.36,
+      "gross_profit_2025": 3087103.04,
+      "gross_margin_2025": 0.539623,
+      "share_of_sales_2025": 0.195401,
+      "share_of_profit_2025": 0.188362,
+      "discount_rate_2025": 0.058673,
+      "net_sales_2024": 5858273.4,
+      "net_sales_yoy": -0.023457,
+      "gross_profit_yoy": -0.020915,
+      "margin_change_pts": 0.001401
+    },
+    {
+      "category": "Home Appliances",
+      "net_sales_2025": 4773463.66,
+      "gross_profit_2025": 2628024.85,
+      "gross_margin_2025": 0.550549,
+      "share_of_sales_2025": 0.163042,
+      "share_of_profit_2025": 0.160351,
+      "discount_rate_2025": 0.059382,
+      "net_sales_2024": 5392252.38,
+      "net_sales_yoy": -0.114755,
+      "gross_profit_yoy": -0.125969,
+      "margin_change_pts": -0.007063
+    },
+    {
+      "category": "TV and Video",
+      "net_sales_2025": 2651484.46,
+      "gross_profit_2025": 1513703.29,
+      "gross_margin_2025": 0.570889,
+      "share_of_sales_2025": 0.090564,
+      "share_of_profit_2025": 0.09236,
+      "discount_rate_2025": 0.057241,
+      "net_sales_2024": 4103984.31,
+      "net_sales_yoy": -0.353924,
+      "gross_profit_yoy": -0.354131,
+      "margin_change_pts": -0.000182
+    },
+    {
+      "category": "Cameras and camcorders",
+      "net_sales_2025": 2280309.46,
+      "gross_profit_2025": 1323163.98,
+      "gross_margin_2025": 0.580256,
+      "share_of_sales_2025": 0.077886,
+      "share_of_profit_2025": 0.080734,
+      "discount_rate_2025": 0.057372,
+      "net_sales_2024": 1757486.67,
+      "net_sales_yoy": 0.297483,
+      "gross_profit_yoy": 0.303791,
+      "margin_change_pts": 0.002807
+    },
+    {
+      "category": "Music, Movies and Audio Books",
+      "net_sales_2025": 2248188.76,
+      "gross_profit_2025": 1318335.14,
+      "gross_margin_2025": 0.586399,
+      "share_of_sales_2025": 0.076789,
+      "share_of_profit_2025": 0.080439,
+      "discount_rate_2025": 0.059835,
+      "net_sales_2024": 2174954.2,
+      "net_sales_yoy": 0.033672,
+      "gross_profit_yoy": 0.038672,
+      "margin_change_pts": 0.002823
+    },
+    {
+      "category": "Audio",
+      "net_sales_2025": 855034.77,
+      "gross_profit_2025": 469546.97,
+      "gross_margin_2025": 0.549155,
+      "share_of_sales_2025": 0.029205,
+      "share_of_profit_2025": 0.02865,
+      "discount_rate_2025": 0.060174,
+      "net_sales_2024": 690727.88,
+      "net_sales_yoy": 0.237875,
+      "gross_profit_yoy": 0.228667,
+      "margin_change_pts": -0.004115
+    },
+    {
+      "category": "Games and Toys",
+      "net_sales_2025": 316523.09,
+      "gross_profit_2025": 165690.98,
+      "gross_margin_2025": 0.523472,
+      "share_of_sales_2025": 0.010811,
+      "share_of_profit_2025": 0.01011,
+      "discount_rate_2025": 0.060211,
+      "net_sales_2024": 266519.62,
+      "net_sales_yoy": 0.187616,
+      "gross_profit_yoy": 0.19065,
+      "margin_change_pts": 0.001334
+    }
+  ],
+  "region_2025": [
+    {
+      "region": "Online",
+      "channel": "Online",
+      "net_sales_2025": 16062749.96,
+      "gross_profit_2025": 8993225.88,
+      "gross_margin_2025": 0.559881,
+      "share_of_sales_2025": 0.548638,
+      "orders_2025": 8579,
+      "avg_order_value_2025": 1872.33,
+      "net_sales_yoy": -0.179696,
+      "orders_yoy": -0.111537
+    },
+    {
+      "region": "United States",
+      "channel": "Physical store",
+      "net_sales_2025": 5410755.35,
+      "gross_profit_2025": 3022159.2,
+      "gross_margin_2025": 0.558547,
+      "share_of_sales_2025": 0.184809,
+      "orders_2025": 2938,
+      "avg_order_value_2025": 1841.65,
+      "net_sales_yoy": -0.098722,
+      "orders_yoy": -0.050113
+    },
+    {
+      "region": "Germany",
+      "channel": "Physical store",
+      "net_sales_2025": 2305699.62,
+      "gross_profit_2025": 1299175.04,
+      "gross_margin_2025": 0.563462,
+      "share_of_sales_2025": 0.078753,
+      "orders_2025": 1173,
+      "avg_order_value_2025": 1965.64,
+      "net_sales_yoy": 0.496492,
+      "orders_yoy": 0.496173
+    },
+    {
+      "region": "Canada",
+      "channel": "Physical store",
+      "net_sales_2025": 1744521.61,
+      "gross_profit_2025": 977248.42,
+      "gross_margin_2025": 0.560181,
+      "share_of_sales_2025": 0.059586,
+      "orders_2025": 940,
+      "avg_order_value_2025": 1855.87,
+      "net_sales_yoy": 0.240131,
+      "orders_yoy": 0.335227
+    },
+    {
+      "region": "United Kingdom",
+      "channel": "Physical store",
+      "net_sales_2025": 1170812.22,
+      "gross_profit_2025": 650264.96,
+      "gross_margin_2025": 0.555396,
+      "share_of_sales_2025": 0.03999,
+      "orders_2025": 600,
+      "avg_order_value_2025": 1951.35,
+      "net_sales_yoy": 0.219447,
+      "orders_yoy": 0.125704
+    },
+    {
+      "region": "Australia",
+      "channel": "Physical store",
+      "net_sales_2025": 965437.6,
+      "gross_profit_2025": 542032.75,
+      "gross_margin_2025": 0.561437,
+      "share_of_sales_2025": 0.032975,
+      "orders_2025": 553,
+      "avg_order_value_2025": 1745.82,
+      "net_sales_yoy": 0.160457,
+      "orders_yoy": 0.286047
+    },
+    {
+      "region": "Netherlands",
+      "channel": "Physical store",
+      "net_sales_2025": 695967.32,
+      "gross_profit_2025": 384599.6,
+      "gross_margin_2025": 0.552612,
+      "share_of_sales_2025": 0.023771,
+      "orders_2025": 451,
+      "avg_order_value_2025": 1543.16,
+      "net_sales_yoy": 0.201265,
+      "orders_yoy": 0.436306
+    },
+    {
+      "region": "France",
+      "channel": "Physical store",
+      "net_sales_2025": 547960.45,
+      "gross_profit_2025": 305324.49,
+      "gross_margin_2025": 0.557202,
+      "share_of_sales_2025": 0.018716,
+      "orders_2025": 286,
+      "avg_order_value_2025": 1915.95,
+      "net_sales_yoy": 0.182797,
+      "orders_yoy": 0.157895
+    },
+    {
+      "region": "Italy",
+      "channel": "Physical store",
+      "net_sales_2025": 373585.46,
+      "gross_profit_2025": 215142.02,
+      "gross_margin_2025": 0.575884,
+      "share_of_sales_2025": 0.01276,
+      "orders_2025": 189,
+      "avg_order_value_2025": 1976.64,
+      "net_sales_yoy": 0.370172,
+      "orders_yoy": 0.369565
+    }
+  ],
+  "discount_depth": [
+    {
+      "discount_band": "0. No discount",
+      "order_lines": 85158,
+      "share_of_lines": 0.388894,
+      "net_sales": 87912797.8,
+      "share_of_net_sales": 0.412472,
+      "discount_cost": 0.0,
+      "avg_discount_pct": 0.0,
+      "gross_margin_pct": 0.584037,
+      "profit_per_list_dollar": 0.584037,
+      "avg_units_per_line": 3.143
+    },
+    {
+      "discount_band": "1. 0\u20135%",
+      "order_lines": 16845,
+      "share_of_lines": 0.076927,
+      "net_sales": 16962511.49,
+      "share_of_net_sales": 0.079585,
+      "discount_cost": 516852.68,
+      "avg_discount_pct": 0.02955,
+      "gross_margin_pct": 0.57236,
+      "profit_per_list_dollar": 0.555436,
+      "avg_units_per_line": 3.1329
+    },
+    {
+      "discount_band": "2. 5\u201310%",
+      "order_lines": 49250,
+      "share_of_lines": 0.224912,
+      "net_sales": 46749535.85,
+      "share_of_net_sales": 0.219341,
+      "discount_cost": 4350532.33,
+      "avg_discount_pct": 0.085143,
+      "gross_margin_pct": 0.547347,
+      "profit_per_list_dollar": 0.500748,
+      "avg_units_per_line": 3.1471
+    },
+    {
+      "discount_band": "3. 10\u201315%",
+      "order_lines": 67722,
+      "share_of_lines": 0.309268,
+      "net_sales": 61511520.22,
+      "share_of_net_sales": 0.288602,
+      "discount_cost": 8551877.57,
+      "avg_discount_pct": 0.122046,
+      "gross_margin_pct": 0.528503,
+      "profit_per_list_dollar": 0.463995,
+      "avg_units_per_line": 3.1351
+    }
+  ],
+  "pvm": [
+    {
+      "base_year": 2017,
+      "compare_year": 2018,
+      "net_sales_base": 10182548.7,
+      "net_sales_compare": 13784590.07,
+      "net_sales_change": 3602041.38,
+      "price_effect": -842147.02,
+      "volume_effect": 3226982.99,
+      "mix_effect": 833153.43,
+      "new_product_effect": 909888.69,
+      "lost_product_effect": -525836.71,
+      "reconciliation_residual": -0.0,
+      "new_products": 306,
+      "lost_products": 221
+    },
+    {
+      "base_year": 2018,
+      "compare_year": 2019,
+      "net_sales_base": 13784590.07,
+      "net_sales_compare": 25815538.81,
+      "net_sales_change": 12030948.74,
+      "price_effect": -1346722.54,
+      "volume_effect": 12518073.03,
+      "mix_effect": -14873.03,
+      "new_product_effect": 1069406.83,
+      "lost_product_effect": -194935.55,
+      "reconciliation_residual": 0.0,
+      "new_products": 293,
+      "lost_products": 109
+    },
+    {
+      "base_year": 2019,
+      "compare_year": 2020,
+      "net_sales_base": 25815538.81,
+      "net_sales_compare": 17743747.78,
+      "net_sales_change": -8071791.03,
+      "price_effect": -17637.53,
+      "volume_effect": -7169042.2,
+      "mix_effect": -160716.34,
+      "new_product_effect": 130310.05,
+      "lost_product_effect": -854705.01,
+      "reconciliation_residual": 0.0,
+      "new_products": 74,
+      "lost_products": 266
+    },
+    {
+      "base_year": 2020,
+      "compare_year": 2021,
+      "net_sales_base": 17743747.78,
+      "net_sales_compare": 16366682.39,
+      "net_sales_change": -1377065.39,
+      "price_effect": -2718325.93,
+      "volume_effect": 432055.87,
+      "mix_effect": 860723.04,
+      "new_product_effect": 498758.4,
+      "lost_product_effect": -450276.78,
+      "reconciliation_residual": -0.0,
+      "new_products": 197,
+      "lost_products": 170
+    },
+    {
+      "base_year": 2021,
+      "compare_year": 2022,
+      "net_sales_base": 16366682.39,
+      "net_sales_compare": 24495022.65,
+      "net_sales_change": 8128340.26,
+      "price_effect": 20117.19,
+      "volume_effect": 7273556.16,
+      "mix_effect": 301848.43,
+      "new_product_effect": 753747.58,
+      "lost_product_effect": -220929.11,
+      "reconciliation_residual": 0.0,
+      "new_products": 266,
+      "lost_products": 81
+    },
+    {
+      "base_year": 2022,
+      "compare_year": 2023,
+      "net_sales_base": 24495022.65,
+      "net_sales_compare": 43831054.46,
+      "net_sales_change": 19336031.81,
+      "price_effect": -5408583.34,
+      "volume_effect": 23018786.88,
+      "mix_effect": 1132935.25,
+      "new_product_effect": 629957.53,
+      "lost_product_effect": -37064.52,
+      "reconciliation_residual": 0.0,
+      "new_products": 136,
+      "lost_products": 22
+    },
+    {
+      "base_year": 2023,
+      "compare_year": 2024,
+      "net_sales_base": 43831054.46,
+      "net_sales_compare": 31639690.92,
+      "net_sales_change": -12191363.53,
+      "price_effect": -3574932.03,
+      "volume_effect": -7411639.35,
+      "mix_effect": -1077558.51,
+      "new_product_effect": 79898.05,
+      "lost_product_effect": -207131.7,
+      "reconciliation_residual": -0.0,
+      "new_products": 24,
+      "lost_products": 48
+    },
+    {
+      "base_year": 2024,
+      "compare_year": 2025,
+      "net_sales_base": 31639690.92,
+      "net_sales_compare": 29277489.59,
+      "net_sales_change": -2362201.34,
+      "price_effect": 1629.01,
+      "volume_effect": -495854.88,
+      "mix_effect": -1880134.0,
+      "new_product_effect": 274320.79,
+      "lost_product_effect": -262162.24,
+      "reconciliation_residual": -0.0,
+      "new_products": 53,
+      "lost_products": 66
+    }
+  ],
+  "pareto_summary": [
+    {
+      "abc_class": "A",
+      "products": 638,
+      "gross_profit": 13117330.81,
+      "share_of_products": 0.260621,
+      "share_of_profit": 0.800366
+    },
+    {
+      "abc_class": "B",
+      "products": 631,
+      "gross_profit": 2453906.5,
+      "share_of_products": 0.257761,
+      "share_of_profit": 0.149727
+    },
+    {
+      "abc_class": "C",
+      "products": 1179,
+      "gross_profit": 817935.09,
+      "share_of_products": 0.481618,
+      "share_of_profit": 0.049907
+    }
+  ],
+  "store_productivity_summary": [
+    {
+      "stores": 57,
+      "median_sales_per_m2": 168.45,
+      "min_sales_per_m2": 56.27,
+      "max_sales_per_m2": 741.21,
+      "p25_sales_per_m2": 121.72,
+      "p75_sales_per_m2": 210.0
+    }
+  ],
+  "currency_all": [
+    {
+      "year": 2018,
+      "currency_code": "ALL",
+      "net_sales_usd": 13784590.07,
+      "net_sales_local": null,
+      "avg_usd_to_local_rate": null,
+      "reported_growth_usd": 0.353747,
+      "constant_currency_growth": 0.340906,
+      "constant_currency_sales_usd": 13653843.5,
+      "fx_impact_pts": 0.01284
+    },
+    {
+      "year": 2019,
+      "currency_code": "ALL",
+      "net_sales_usd": 25815538.81,
+      "net_sales_local": null,
+      "avg_usd_to_local_rate": null,
+      "reported_growth_usd": 0.872782,
+      "constant_currency_growth": 0.913249,
+      "constant_currency_sales_usd": 26373359.38,
+      "fx_impact_pts": -0.040467
+    },
+    {
+      "year": 2020,
+      "currency_code": "ALL",
+      "net_sales_usd": 17743747.78,
+      "net_sales_local": null,
+      "avg_usd_to_local_rate": null,
+      "reported_growth_usd": -0.312672,
+      "constant_currency_growth": -0.312548,
+      "constant_currency_sales_usd": 17746955.82,
+      "fx_impact_pts": -0.000124
+    },
+    {
+      "year": 2021,
+      "currency_code": "ALL",
+      "net_sales_usd": 16366682.39,
+      "net_sales_local": null,
+      "avg_usd_to_local_rate": null,
+      "reported_growth_usd": -0.077608,
+      "constant_currency_growth": -0.102265,
+      "constant_currency_sales_usd": 15929181.21,
+      "fx_impact_pts": 0.024657
+    },
+    {
+      "year": 2022,
+      "currency_code": "ALL",
+      "net_sales_usd": 24495022.65,
+      "net_sales_local": null,
+      "avg_usd_to_local_rate": null,
+      "reported_growth_usd": 0.496639,
+      "constant_currency_growth": 0.566753,
+      "constant_currency_sales_usd": 25642546.95,
+      "fx_impact_pts": -0.070113
+    },
+    {
+      "year": 2023,
+      "currency_code": "ALL",
+      "net_sales_usd": 43831054.46,
+      "net_sales_local": null,
+      "avg_usd_to_local_rate": null,
+      "reported_growth_usd": 0.789386,
+      "constant_currency_growth": 0.782957,
+      "constant_currency_sales_usd": 43673568.62,
+      "fx_impact_pts": 0.006429
+    },
+    {
+      "year": 2024,
+      "currency_code": "ALL",
+      "net_sales_usd": 31639690.92,
+      "net_sales_local": null,
+      "avg_usd_to_local_rate": null,
+      "reported_growth_usd": -0.278144,
+      "constant_currency_growth": -0.279288,
+      "constant_currency_sales_usd": 31589551.91,
+      "fx_impact_pts": 0.001144
+    },
+    {
+      "year": 2025,
+      "currency_code": "ALL",
+      "net_sales_usd": 29277489.59,
+      "net_sales_local": null,
+      "avg_usd_to_local_rate": null,
+      "reported_growth_usd": -0.074659,
+      "constant_currency_growth": -0.071264,
+      "constant_currency_sales_usd": 29384904.91,
+      "fx_impact_pts": -0.003395
+    }
+  ],
+  "currency_2025": [
+    {
+      "year": 2025,
+      "currency_code": "ALL",
+      "net_sales_usd": 29277489.59,
+      "net_sales_local": null,
+      "avg_usd_to_local_rate": null,
+      "reported_growth_usd": -0.074659,
+      "constant_currency_growth": -0.071264,
+      "constant_currency_sales_usd": 29384904.91,
+      "fx_impact_pts": -0.003395
+    },
+    {
+      "year": 2025,
+      "currency_code": "AUD",
+      "net_sales_usd": 2350920.37,
+      "net_sales_local": 3530645.9,
+      "avg_usd_to_local_rate": 1.501814,
+      "reported_growth_usd": 0.06589,
+      "constant_currency_growth": 0.055402,
+      "constant_currency_sales_usd": 2327788.05,
+      "fx_impact_pts": 0.010488
+    },
+    {
+      "year": 2025,
+      "currency_code": "CAD",
+      "net_sales_usd": 3921883.09,
+      "net_sales_local": 5296858.84,
+      "avg_usd_to_local_rate": 1.350591,
+      "reported_growth_usd": 0.063898,
+      "constant_currency_growth": 0.061062,
+      "constant_currency_sales_usd": 3911430.74,
+      "fx_impact_pts": 0.002835
+    },
+    {
+      "year": 2025,
+      "currency_code": "EUR",
+      "net_sales_usd": 8447447.61,
+      "net_sales_local": 7863483.23,
+      "avg_usd_to_local_rate": 0.930871,
+      "reported_growth_usd": 0.124654,
+      "constant_currency_growth": 0.1354,
+      "constant_currency_sales_usd": 8528163.83,
+      "fx_impact_pts": -0.010746
+    },
+    {
+      "year": 2025,
+      "currency_code": "GBP",
+      "net_sales_usd": 2380988.15,
+      "net_sales_local": 1930405.42,
+      "avg_usd_to_local_rate": 0.810758,
+      "reported_growth_usd": -0.124425,
+      "constant_currency_growth": -0.102257,
+      "constant_currency_sales_usd": 2441271.92,
+      "fx_impact_pts": -0.022169
+    },
+    {
+      "year": 2025,
+      "currency_code": "USD",
+      "net_sales_usd": 12176250.37,
+      "net_sales_local": 12176250.37,
+      "avg_usd_to_local_rate": 1.0,
+      "reported_growth_usd": -0.21531,
+      "constant_currency_growth": -0.21531,
+      "constant_currency_sales_usd": 12176250.37,
+      "fx_impact_pts": 0.0
+    }
+  ],
+  "underperformers_count": 775,
+  "underperformers_by_tier": [
+    {
+      "review_tier": "Priority",
+      "flags": 3,
+      "products": 153,
+      "net_sales_2025": 189199.61
+    },
+    {
+      "review_tier": "Watch",
+      "flags": 2,
+      "products": 622,
+      "net_sales_2025": 1844196.71
+    }
+  ],
+  "margin_exceptions": {
+    "order_lines": 223974,
+    "lines_below_cost": 0,
+    "lines_margin_below_30pct": 0,
+    "min_line_margin": 0.406339,
+    "p01_line_margin": 0.407218,
+    "median_line_margin": 0.490701,
+    "max_line_margin": 0.668851
+  },
+  "online_delivery": [
+    {
+      "year": 2016,
+      "online_orders": 311,
+      "avg_delivery_days": 8.8328,
+      "median_delivery_days": 9,
+      "p90_delivery_days": 13
+    },
+    {
+      "year": 2017,
+      "online_orders": 542,
+      "avg_delivery_days": 6.7399,
+      "median_delivery_days": 6,
+      "p90_delivery_days": 10
+    },
+    {
+      "year": 2018,
+      "online_orders": 836,
+      "avg_delivery_days": 4.9426,
+      "median_delivery_days": 5,
+      "p90_delivery_days": 8
+    },
+    {
+      "year": 2019,
+      "online_orders": 1741,
+      "avg_delivery_days": 4.2332,
+      "median_delivery_days": 4,
+      "p90_delivery_days": 7
+    },
+    {
+      "year": 2020,
+      "online_orders": 1349,
+      "avg_delivery_days": 4.0,
+      "median_delivery_days": 4,
+      "p90_delivery_days": 6
+    },
+    {
+      "year": 2021,
+      "online_orders": 1748,
+      "avg_delivery_days": 3.7757,
+      "median_delivery_days": 4,
+      "p90_delivery_days": 6
+    },
+    {
+      "year": 2022,
+      "online_orders": 3800,
+      "avg_delivery_days": 3.3597,
+      "median_delivery_days": 3,
+      "p90_delivery_days": 5
+    },
+    {
+      "year": 2023,
+      "online_orders": 10406,
+      "avg_delivery_days": 3.0005,
+      "median_delivery_days": 3,
+      "p90_delivery_days": 5
+    },
+    {
+      "year": 2024,
+      "online_orders": 9656,
+      "avg_delivery_days": 2.8418,
+      "median_delivery_days": 3,
+      "p90_delivery_days": 5
+    },
+    {
+      "year": 2025,
+      "online_orders": 8579,
+      "avg_delivery_days": 2.9672,
+      "median_delivery_days": 3,
+      "p90_delivery_days": 5
+    }
+  ],
+  "validation": [
+    {
+      "check_name": "fact grain unique (order_key, line_number)",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "fact row count = staged sales rows",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "every sales line has an order header",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "every order header has at least one line",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "fact.product_key in dim_product",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "fact.store_key in dim_store",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "fact.customer_key in dim_customer",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "fact.order_date_key in dim_date",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "fact.currency_code in dim_currency",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "dimension keys unique (product, store, customer, date)",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "sales lines match order rows (qty, prices, cost)",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "sales lines match order header (date, customer, store, currency)",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "quantity > 0 and prices > 0",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "net price <= list price (no negative discounts)",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "delivery date >= order date",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "orders fall inside store open/close dates",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "exchange rate matches FX table (USD\u2192order currency, order date)",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "EXCEPTION lines sold below cost (review list, see a11)",
+      "severity": "warn",
+      "failures": 0
+    },
+    {
+      "check_name": "DQ store has close date but blank status (inferred Closed)",
+      "severity": "warn",
+      "failures": 1
+    },
+    {
+      "check_name": "gross sales - discounts = net sales (to the cent)",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "net sales - COGS = gross profit (to the cent)",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "a01 yearly net sales sum = fact total",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "a02 monthly net sales sum = fact total",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "a06 PVM effects sum to net-sales change (every year pair)",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "a07 Pareto cumulative share ends at 100%",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "a09 constant-currency: USD currency has zero FX impact",
+      "severity": "error",
+      "failures": 0
+    }
+  ]
+}

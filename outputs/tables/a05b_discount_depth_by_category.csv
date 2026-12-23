@@ -1,0 +1,33 @@
+category,discount_band,order_lines,gross_margin_pct,avg_units_per_line
+Audio,0. No discount,6154,0.574335,3.0899
+Audio,1. 0–5%,1230,0.563914,3.1398
+Audio,2. 5–10%,3478,0.536444,3.1254
+Audio,3. 10–15%,4762,0.514946,3.1365
+Cameras and camcorders,0. No discount,5150,0.605717,3.1443
+Cameras and camcorders,1. 0–5%,1022,0.592904,3.0832
+Cameras and camcorders,2. 5–10%,3081,0.565829,3.0815
+Cameras and camcorders,3. 10–15%,4062,0.548742,3.1627
+Cell phones,0. No discount,18636,0.566103,3.131
+Cell phones,1. 0–5%,3633,0.551565,3.0694
+Cell phones,2. 5–10%,10771,0.527107,3.1644
+Cell phones,3. 10–15%,14806,0.507369,3.1281
+Computers,0. No discount,20126,0.583758,3.1594
+Computers,1. 0–5%,4014,0.573559,3.1839
+Computers,2. 5–10%,11580,0.547239,3.1611
+Computers,3. 10–15%,16149,0.529199,3.1641
+Games and Toys,0. No discount,8712,0.547245,3.1321
+Games and Toys,1. 0–5%,1672,0.54019,3.0167
+Games and Toys,2. 5–10%,5032,0.505051,3.1802
+Games and Toys,3. 10–15%,6991,0.490355,3.0966
+Home Appliances,0. No discount,7013,0.579277,3.1728
+Home Appliances,1. 0–5%,1408,0.56747,3.2223
+Home Appliances,2. 5–10%,3992,0.542965,3.137
+Home Appliances,3. 10–15%,5514,0.522615,3.126
+"Music, Movies and Audio Books",0. No discount,13783,0.610786,3.1575
+"Music, Movies and Audio Books",1. 0–5%,2785,0.596734,3.1461
+"Music, Movies and Audio Books",2. 5–10%,8043,0.575079,3.1318
+"Music, Movies and Audio Books",3. 10–15%,11088,0.557215,3.1179
+TV and Video,0. No discount,5584,0.594681,3.1254
+TV and Video,1. 0–5%,1081,0.582164,3.2248
+TV and Video,2. 5–10%,3273,0.562004,3.1244
+TV and Video,3. 10–15%,4350,0.543002,3.1411

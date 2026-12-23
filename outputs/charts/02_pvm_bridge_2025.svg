@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="492.951562pt" height="266.291406pt" viewBox="0 0 492.951562 266.291406" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 266.291406 
+L 492.951562 266.291406 
+L 492.951562 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 39.351562 243.84375 
+L 485.751562 243.84375 
+L 485.751562 22.08375 
+L 39.351562 22.08375 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 59.642472 1135.199814 
+L 107.385787 1135.199814 
+L 107.385787 64.895906 
+L 59.642472 64.895906 
+z
+" clip-path="url(#pd7fde8e61d)" style="fill: #0b1f3a"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 119.321616 64.895906 
+L 167.064931 64.895906 
+L 167.064931 64.8408 
+L 119.321616 64.8408 
+z
+" clip-path="url(#pd7fde8e61d)" style="fill: #1f4e9a"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 179.00076 81.614523 
+L 226.744076 81.614523 
+L 226.744076 64.8408 
+L 179.00076 64.8408 
+z
+" clip-path="url(#pd7fde8e61d)" style="fill: #b08d57"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 238.679905 145.215485 
+L 286.42322 145.215485 
+L 286.42322 81.614523 
+L 238.679905 81.614523 
+z
+" clip-path="url(#pd7fde8e61d)" style="fill: #b08d57"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 298.359049 145.215485 
+L 346.102365 145.215485 
+L 346.102365 135.935792 
+L 298.359049 135.935792 
+z
+" clip-path="url(#pd7fde8e61d)" style="fill: #1f4e9a"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 358.038194 144.804187 
+L 405.781509 144.804187 
+L 405.781509 135.935792 
+L 358.038194 135.935792 
+z
+" clip-path="url(#pd7fde8e61d)" style="fill: #b08d57"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 417.717338 1135.199814 
+L 465.460653 1135.199814 
+L 465.460653 144.804187 
+L 417.717338 144.804187 
+z
+" clip-path="url(#pd7fde8e61d)" style="fill: #0b1f3a"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m18b59ba560" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5b6b82; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m18b59ba560" x="83.514129" y="243.84375" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b6b82" x="83.514129" y="257.136406" transform="rotate(-0 83.514129 257.136406)">Net sales 2024</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m18b59ba560" x="143.193274" y="243.84375" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b6b82" x="143.193274" y="257.056719" transform="rotate(-0 143.193274 257.056719)">Price</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m18b59ba560" x="202.872418" y="243.84375" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b6b82" x="202.872418" y="257.136406" transform="rotate(-0 202.872418 257.136406)">Volume</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m18b59ba560" x="262.551562" y="243.84375" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b6b82" x="262.551562" y="257.056719" transform="rotate(-0 262.551562 257.056719)">Mix</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m18b59ba560" x="322.230707" y="243.84375" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b6b82" x="322.230707" y="257.136406" transform="rotate(-0 322.230707 257.136406)">New products</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m18b59ba560" x="381.909851" y="243.84375" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b6b82" x="381.909851" y="257.136406" transform="rotate(-0 381.909851 257.136406)">Lost products</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m18b59ba560" x="441.588996" y="243.84375" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 8.5px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b6b82" x="441.588996" y="257.136406" transform="rotate(-0 441.588996 257.136406)">Net sales 2025</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_8">
+      <defs>
+       <path id="m045df5fbfe" d="M 0 0 
+L -3.5 0 
+" style="stroke: #5b6b82; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m045df5fbfe" x="39.351562" y="221.846849" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b6b82" x="32.351562" y="225.792162" transform="rotate(-0 32.351562 225.792162)">$27M</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m045df5fbfe" x="39.351562" y="188.018962" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b6b82" x="32.351562" y="191.964274" transform="rotate(-0 32.351562 191.964274)">$28M</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m045df5fbfe" x="39.351562" y="154.191074" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b6b82" x="32.351562" y="158.136386" transform="rotate(-0 32.351562 158.136386)">$29M</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m045df5fbfe" x="39.351562" y="120.363186" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b6b82" x="32.351562" y="124.308499" transform="rotate(-0 32.351562 124.308499)">$30M</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m045df5fbfe" x="39.351562" y="86.535299" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b6b82" x="32.351562" y="90.480611" transform="rotate(-0 32.351562 90.480611)">$31M</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m045df5fbfe" x="39.351562" y="52.707411" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b6b82" x="32.351562" y="56.652724" transform="rotate(-0 32.351562 56.652724)">$32M</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_10">
+    <path d="M 39.351562 243.84375 
+L 39.351562 22.08375 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 39.351562 243.84375 
+L 485.751562 243.84375 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b1f3a" x="83.514129" y="63.001863" transform="rotate(-0 83.514129 63.001863)">$31.64M</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b1f3a" x="143.193274" y="62.946757" transform="rotate(-0 143.193274 62.946757)">+$0.00M</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b1f3a" x="202.872418" y="62.946757" transform="rotate(-0 202.872418 62.946757)">−$0.50M</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b1f3a" x="262.551562" y="79.720481" transform="rotate(-0 262.551562 79.720481)">−$1.88M</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b1f3a" x="322.230707" y="134.041749" transform="rotate(-0 322.230707 134.041749)">+$0.27M</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b1f3a" x="381.909851" y="134.041749" transform="rotate(-0 381.909851 134.041749)">−$0.26M</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b1f3a" x="441.588996" y="142.910144" transform="rotate(-0 441.588996 142.910144)">$29.28M</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 600; font-size: 12px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0b1f3a" x="39.351562" y="16.08375" transform="rotate(-0 39.351562 16.08375)">Price–volume–mix bridge: net sales 2024 → 2025 (axis truncated)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd7fde8e61d">
+   <rect x="39.351562" y="22.08375" width="446.4" height="221.76"/>
+  </clipPath>
+ </defs>
+</svg>

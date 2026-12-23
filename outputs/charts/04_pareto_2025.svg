@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="506.01875pt" height="270.203016pt" viewBox="0 0 506.01875 270.203016" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 270.203016 
+L 506.01875 270.203016 
+L 506.01875 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 52.41875 232.75575 
+L 498.81875 232.75575 
+L 498.81875 22.08375 
+L 52.41875 22.08375 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m59d0bf3046" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5b6b82; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m59d0bf3046" x="72.544018" y="232.75575" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b6b82" x="72.544018" y="247.036023" transform="rotate(-0 72.544018 247.036023)">0%</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m59d0bf3046" x="153.740782" y="232.75575" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b6b82" x="153.740782" y="247.036023" transform="rotate(-0 153.740782 247.036023)">20%</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m59d0bf3046" x="234.937547" y="232.75575" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b6b82" x="234.937547" y="247.036023" transform="rotate(-0 234.937547 247.036023)">40%</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m59d0bf3046" x="316.134312" y="232.75575" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b6b82" x="316.134312" y="247.036023" transform="rotate(-0 316.134312 247.036023)">60%</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m59d0bf3046" x="397.331076" y="232.75575" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b6b82" x="397.331076" y="247.036023" transform="rotate(-0 397.331076 247.036023)">80%</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m59d0bf3046" x="478.527841" y="232.75575" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b6b82" x="478.527841" y="247.036023" transform="rotate(-0 478.527841 247.036023)">100%</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b6b82" x="275.61875" y="260.649891" transform="rotate(-0 275.61875 260.649891)">Share of products sold (ranked by gross profit)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7">
+      <defs>
+       <path id="m99dc6d25a7" d="M 0 0 
+L -3.5 0 
+" style="stroke: #5b6b82; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m99dc6d25a7" x="52.41875" y="224.527704" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b6b82" x="45.41875" y="228.167841" transform="rotate(-0 45.41875 228.167841)">0%</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m99dc6d25a7" x="52.41875" y="185.954113" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b6b82" x="45.41875" y="189.59425" transform="rotate(-0 45.41875 189.59425)">20%</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m99dc6d25a7" x="52.41875" y="147.380522" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b6b82" x="45.41875" y="151.020659" transform="rotate(-0 45.41875 151.020659)">40%</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m99dc6d25a7" x="52.41875" y="108.806932" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b6b82" x="45.41875" y="112.447068" transform="rotate(-0 45.41875 112.447068)">60%</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m99dc6d25a7" x="52.41875" y="70.233341" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b6b82" x="45.41875" y="73.873478" transform="rotate(-0 45.41875 73.873478)">80%</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m99dc6d25a7" x="52.41875" y="31.65975" style="fill: #5b6b82; stroke: #5b6b82; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b6b82" x="45.41875" y="35.299887" transform="rotate(-0 45.41875 35.299887)">100%</text>
+     </g>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 10px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b6b82" x="14.709375" y="127.41975" transform="rotate(-90 14.709375 127.41975)">Cumulative share of gross profit</text>
+    </g>
+   </g>
+   <g id="line2d_13">
+    <path d="M 72.709659 223.17975 
+L 74.202462 213.273666 
+L 75.529217 206.382687 
+L 76.855972 200.522973 
+L 78.348368 194.908008 
+L 80.67019 187.393294 
+L 83.821436 178.278547 
+L 86.308899 171.706958 
+L 88.133391 167.425675 
+L 90.952542 161.294402 
+L 93.440411 156.325931 
+L 96.42561 150.798914 
+L 99.576451 145.406133 
+L 102.727291 140.426861 
+L 106.541915 134.804568 
+L 111.019511 128.605791 
+L 114.834135 123.692673 
+L 119.975108 117.397463 
+L 125.945506 110.507256 
+L 130.25746 105.852966 
+L 135.066744 100.989608 
+L 140.208124 96.064146 
+L 145.017408 91.833202 
+L 149.495004 88.179511 
+L 153.641316 85.047143 
+L 158.782289 81.422961 
+L 164.08931 77.997819 
+L 168.899 75.175004 
+L 174.703351 72.017177 
+L 181.171079 68.788181 
+L 187.804855 65.742025 
+L 195.268056 62.585162 
+L 201.238048 60.265153 
+L 208.037871 57.859511 
+L 215.832354 55.324262 
+L 223.129507 53.177449 
+L 231.753416 50.887721 
+L 239.713947 48.97042 
+L 248.835185 46.96903 
+L 258.122471 45.149706 
+L 267.24371 43.592876 
+L 277.857751 41.989565 
+L 288.969122 40.522804 
+L 302.900051 38.91795 
+L 316.83098 37.552252 
+L 330.761503 36.398323 
+L 347.180301 35.249408 
+L 365.257136 34.223929 
+L 381.841169 33.485245 
+L 404.396007 32.705094 
+L 425.458042 32.177215 
+L 448.676256 31.829474 
+L 475.045312 31.663222 
+L 478.527841 31.65975 
+L 478.527841 31.65975 
+" clip-path="url(#p3a19c6c3b8)" style="fill: none; stroke: #1f4e9a; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_14">
+    <path d="M 178.351928 232.75575 
+L 178.351928 22.08375 
+" clip-path="url(#p3a19c6c3b8)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #b08d57"/>
+   </g>
+   <g id="line2d_15">
+    <path d="M 52.41875 70.233341 
+L 498.81875 70.233341 
+" clip-path="url(#p3a19c6c3b8)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #94a3b8"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 52.41875 232.75575 
+L 52.41875 22.08375 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 52.41875 232.75575 
+L 498.81875 232.75575 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b1f3a" transform="translate(182.411766 147.013354)">26% of products</text>
+    <text style="font-size: 9px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b1f3a" transform="translate(182.411766 157.02392)">= 80% of gross profit</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 600; font-size: 12px; font-family: 'Segoe UI', 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0b1f3a" x="52.41875" y="16.08375" transform="rotate(-0 52.41875 16.08375)">Product contribution (Pareto), 2025</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p3a19c6c3b8">
+   <rect x="52.41875" y="22.08375" width="446.4" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>

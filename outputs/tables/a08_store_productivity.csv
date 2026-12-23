@@ -1,0 +1,58 @@
+store_key,store_name,country,square_meters,store_status,open_days,net_sales_2025,gross_profit_2025,orders_2025,annualised_sales_per_m2,annualised_profit_per_m2,sales_per_open_day,productivity_percentile,productivity_quartile
+260,Contoso Store Saarland,Germany,350,Open,365,259424.46,145131.21,121,741.21,414.66,710.75,1.0,4
+210,Contoso Store Freie Hansestadt Bremen,Germany,560,Open,365,262741.82,146622.83,155,469.18,261.83,719.84,0.9821,4
+90,Contoso Store Northwest Territories,Canada,1500,Open,365,513122.44,289123.08,242,342.08,192.75,1405.81,0.9643,4
+100,Contoso Store Nunavut,Canada,1210,Open,365,404081.19,226710.51,234,333.95,187.36,1107.07,0.9464,4
+130,Contoso Store Corse,France,245,Open,365,81621.23,45408.52,37,333.15,185.34,223.62,0.9286,4
+670,Contoso Store Wyoming,United States,840,Open,365,229110.14,125308.18,123,272.75,149.18,627.7,0.9107,4
+120,Contoso Store Basse-Normandie,France,350,Open,365,88687.32,50506.97,39,253.39,144.31,242.98,0.8929,4
+140,Contoso Store Franche-Comté,France,350,Open,365,88025.42,49443.78,51,251.5,141.27,241.17,0.875,4
+430,Contoso Store Alaska,United States,1190,Open,365,284851.92,160219.32,143,239.37,134.64,780.42,0.8571,4
+170,Contoso Store Martinique,France,350,Open,365,83448.55,46330.94,39,238.42,132.37,228.63,0.8393,4
+290,Contoso Store Enna,Italy,1000,Open,365,227438.66,133995.45,95,227.44,134.0,623.12,0.8214,4
+150,Contoso Store La Réunion,France,400,Open,365,88972.65,49443.15,44,222.43,123.61,243.76,0.8036,4
+650,Contoso Store Washington DC,United States,1330,Open,365,289516.66,164393.46,146,217.68,123.6,793.2,0.7857,4
+560,Contoso Store New Hampshire,United States,1260,Open,365,268621.12,151073.93,142,213.19,119.9,735.95,0.7679,4
+605,Contoso Store Rhode Island,United States,1260,Open,365,264605.53,149700.77,135,210.0,118.81,724.95,0.75,3
+80,Contoso Store Newfoundland and Labrador,Canada,2105,Open,365,441463.71,249931.13,228,209.72,118.73,1209.49,0.7321,3
+240,Contoso Store Hessen,Germany,1855,Open,365,363249.28,205259.09,159,195.82,110.65,995.2,0.7143,3
+310,Contoso Store Drenthe,Netherlands,1085,Open,365,208385.02,113252.79,119,192.06,104.38,570.92,0.6964,3
+480,Contoso Store Idaho,United States,1540,Open,365,292276.44,165125.22,128,189.79,107.22,800.76,0.6786,3
+190,Contoso Store Berlin,Germany,1295,Open,365,244818.25,138915.78,126,189.05,107.27,670.73,0.6607,3
+510,Contoso Store Maine,United States,1295,Open,365,241732.17,132735.03,132,186.67,102.5,662.28,0.6429,3
+10,Contoso Store Australian Capital Territory,Australia,595,Open,365,110481.00,58878.56,68,185.68,98.96,302.69,0.625,3
+620,Contoso Store South Dakota,United States,1120,Open,365,207083.37,116084.73,123,184.9,103.65,567.35,0.6071,3
+320,Contoso Store Flevoland,Netherlands,910,Open,365,166505.59,91843.88,99,182.97,100.93,456.18,0.5893,3
+530,Contoso Store Montana,United States,1260,Open,365,218331.71,119795.62,129,173.28,95.08,598.17,0.5714,3
+490,Contoso Store Iowa,United States,2000,Open,365,344175.10,192806.33,155,172.09,96.4,942.95,0.5536,3
+230,Contoso Store Hamburg,Germany,1365,Open,365,234352.96,131544.35,143,171.69,96.37,642.06,0.5357,3
+160,Contoso Store Limousin,France,385,Open,365,65334.86,36090.40,38,169.7,93.74,179.0,0.5179,3
+470,Contoso Store Hawaii,United States,1120,Open,365,188663.13,106674.42,124,168.45,95.25,516.89,0.5,2
+180,Contoso Store Mayotte,France,310,Open,365,51870.41,28100.72,38,167.32,90.65,142.11,0.4821,2
+660,Contoso Store West Virginia,United States,1785,Open,365,282967.30,158517.29,146,158.53,88.81,775.25,0.4643,2
+360,Contoso Store Armagh,United Kingdom,1300,Open,365,203195.19,111058.96,105,156.3,85.43,556.7,0.4464,2
+50,Contoso Store Victoria,Australia,2000,Open,365,300194.76,167924.32,174,150.1,83.96,822.45,0.4286,2
+570,Contoso Store New Mexico,United States,1645,Open,365,243949.92,138209.60,128,148.3,84.02,668.36,0.4107,2
+450,Contoso Store Connecticut,United States,2000,Open,365,293921.48,164051.54,156,146.96,82.03,805.26,0.3929,2
+590,Contoso Store Oregon,United States,2000,Open,365,290030.75,162681.47,131,145.02,81.34,794.6,0.375,2
+255,Contoso Store Mecklenburg-Vorpommern,Germany,2800,Open,365,397827.57,229501.77,154,142.08,81.96,1089.94,0.3571,2
+220,Contoso Store Freistaat Thüringen,Germany,2000,Open,365,278684.44,155305.10,164,139.34,77.65,763.52,0.3393,2
+500,Contoso Store Kansas,United States,2000,Open,365,274804.32,152187.23,159,137.4,76.09,752.89,0.3214,2
+270,Contoso Store Sachsen-Anhalt,Germany,2000,Open,365,264600.83,146894.90,151,132.3,73.45,724.93,0.3036,2
+440,Contoso Store Arkansas,United States,2000,Open,365,263207.49,146097.11,165,131.6,73.05,721.12,0.2857,2
+550,Contoso Store Nevada,United States,2000,Open,365,250223.34,139480.86,148,125.11,69.74,685.54,0.2679,2
+610,Contoso Store South Carolina,United States,2000,Open,365,243439.83,137586.42,151,121.72,68.79,666.96,0.25,1
+540,Contoso Store Nebraska,United States,2000,Open,365,242308.77,132594.79,140,121.15,66.3,663.86,0.2321,1
+380,Contoso Store Belfast,United Kingdom,1800,Open,365,214981.23,117723.74,96,119.43,65.4,588.99,0.2143,1
+400,Contoso Store Dungannon and South Tyrone,United Kingdom,1300,Open,365,152138.65,84533.47,81,117.03,65.03,416.82,0.1964,1
+340,Contoso Store Groningen,Netherlands,1365,Open,365,154593.62,87088.90,113,113.26,63.8,423.54,0.1786,1
+390,Contoso Store Blaenau Gwent,United Kingdom,2100,Open,365,237585.14,136241.75,114,113.14,64.88,650.92,0.1607,1
+74,Contoso Store New Brunswick,Canada,3500,Open,365,385854.26,211483.69,236,110.24,60.42,1057.13,0.1429,1
+330,Contoso Store Friesland,Netherlands,1540,Open,365,166483.09,92414.03,120,108.11,60.01,456.12,0.125,1
+60,Contoso Store Western Australia,Australia,2000,Open,365,214545.07,119591.88,128,107.27,59.8,587.79,0.1071,1
+370,Contoso Store Ayrshire,United Kingdom,2100,Open,365,192515.94,105812.00,98,91.67,50.39,527.44,0.0893,1
+420,Contoso Store North Down,United Kingdom,1900,Open,365,170396.06,94895.03,106,89.68,49.94,466.84,0.0714,1
+300,Contoso Store Pesaro,Italy,2100,Open,365,146146.80,81146.57,94,69.59,38.64,400.4,0.0536,1
+35,Contoso Store South Australia,Australia,3000,Open,365,205113.67,119866.18,97,68.37,39.96,561.96,0.0357,1
+40,Contoso Store Tasmania,Australia,2000,Open,365,135103.09,75771.80,86,67.55,37.89,370.15,0.0179,1
+585,Contoso Store North Dakota,United States,3500,Open,365,196934.89,106835.91,134,56.27,30.52,539.55,0.0,1

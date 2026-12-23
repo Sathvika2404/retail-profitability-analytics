@@ -1,0 +1,124 @@
+{
+ "annual": {
+  "type": "bar",
+  "title": "Net sales and gross profit by year (USD)",
+  "format": "usd_m",
+  "labels": [
+   "2017",
+   "2018",
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025"
+  ],
+  "series": [
+   {
+    "name": "Net sales",
+    "values": [
+     10182548.7,
+     13784590.07,
+     25815538.81,
+     17743747.78,
+     16366682.39,
+     24495022.65,
+     43831054.46,
+     31639690.92,
+     29277489.59
+    ]
+   },
+   {
+    "name": "Gross profit",
+    "values": [
+     5710939.37,
+     7686793.26,
+     14407605.43,
+     9894644.52,
+     9169483.64,
+     13705747.13,
+     24488781.4,
+     17697146.84,
+     16389172.36
+    ]
+   }
+  ]
+ },
+ "category": {
+  "type": "hbar",
+  "title": "Gross profit by category, 2025 (USD)",
+  "format": "usd_m",
+  "labels": [
+   "Computers",
+   "Cell phones",
+   "Home Appliances",
+   "TV and Video",
+   "Cameras and camcorders",
+   "Music, Movies and Audio Books",
+   "Audio",
+   "Games and Toys"
+  ],
+  "series": [
+   {
+    "name": "Gross profit 2025",
+    "values": [
+     5883604.11,
+     3087103.04,
+     2628024.85,
+     1513703.29,
+     1323163.98,
+     1318335.14,
+     469546.97,
+     165690.98
+    ]
+   }
+  ]
+ },
+ "pvm": {
+  "type": "bar",
+  "title": "Net sales change 2024 \u2192 2025 by driver (USD)",
+  "format": "usd_m",
+  "labels": [
+   "Price",
+   "Volume",
+   "Mix",
+   "New products",
+   "Lost products"
+  ],
+  "series": [
+   {
+    "name": "Effect",
+    "values": [
+     1629.01,
+     -495854.88,
+     -1880134.0,
+     274320.79,
+     -262162.24
+    ]
+   }
+  ]
+ },
+ "discount": {
+  "type": "bar",
+  "title": "Gross margin by discount depth, 2017\u20132025",
+  "format": "pct",
+  "labels": [
+   "No discount",
+   "0\u20135%",
+   "5\u201310%",
+   "10\u201315%"
+  ],
+  "series": [
+   {
+    "name": "Gross margin",
+    "values": [
+     0.584,
+     0.5724,
+     0.5473,
+     0.5285
+    ]
+   }
+  ]
+ }
+}

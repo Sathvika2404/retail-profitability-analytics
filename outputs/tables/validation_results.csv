@@ -1,0 +1,27 @@
+check_name,severity,failures
+"fact grain unique (order_key, line_number)",error,0
+fact row count = staged sales rows,error,0
+every sales line has an order header,error,0
+every order header has at least one line,error,0
+fact.product_key in dim_product,error,0
+fact.store_key in dim_store,error,0
+fact.customer_key in dim_customer,error,0
+fact.order_date_key in dim_date,error,0
+fact.currency_code in dim_currency,error,0
+"dimension keys unique (product, store, customer, date)",error,0
+"sales lines match order rows (qty, prices, cost)",error,0
+"sales lines match order header (date, customer, store, currency)",error,0
+quantity > 0 and prices > 0,error,0
+net price <= list price (no negative discounts),error,0
+delivery date >= order date,error,0
+orders fall inside store open/close dates,error,0
+"exchange rate matches FX table (USD→order currency, order date)",error,0
+"EXCEPTION lines sold below cost (review list, see a11)",warn,0
+DQ store has close date but blank status (inferred Closed),warn,1
+gross sales - discounts = net sales (to the cent),error,0
+net sales - COGS = gross profit (to the cent),error,0
+a01 yearly net sales sum = fact total,error,0
+a02 monthly net sales sum = fact total,error,0
+a06 PVM effects sum to net-sales change (every year pair),error,0
+a07 Pareto cumulative share ends at 100%,error,0
+a09 constant-currency: USD currency has zero FX impact,error,0
