@@ -1,0 +1,8 @@
+# Python 3.12 or 3.13. Tested with 3.12.2 on Windows 11.
+duckdb==2.0.1
+pandas==3.1.2
+pyarrow==27.0.0
+numpy==2.5.5
+matplotlib==3.11.2
+py7zr==1.1.4
+pytest==9.2.0
