@@ -1,5 +1,7 @@
 # Report wireframes and visual configuration
 
+> **As built (December 2026):** the generated report in `RetailProfitability/` implements pages 1–5, 7 (Product Detail drill-through) and 8 (QA). Page 6 (Store Detail) is left as a hand-build exercise. Differences from the sketches below: KPI cards use the visual title as the label; the discount chart shows units per **line** (not per order, because order-level comparisons are confounded by basket size); the Pareto chart shows the top 50 products with cumulative share computed across all products; and the scatter uses a `Store Size m²` measure on the X axis.
+
 Canvas: 16:9 (1280 × 720). The page background is `#F5F7FA` from the theme. Every page has the same **header band** (title on the left; Year slicer and Channel slicer on the right) and a footer note: *"Source: SQLBI Contoso V2 (synthetic, MIT). Amounts in USD."*
 
 ## Page 1: Executive Overview

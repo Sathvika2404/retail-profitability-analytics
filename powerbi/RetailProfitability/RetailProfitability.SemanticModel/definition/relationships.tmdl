@@ -1,0 +1,19 @@
+relationship 700c955e-21fd-9b09-e405-b53475eac9e9
+	fromColumn: fact_sales.order_date_key
+	toColumn: dim_date.date_key
+
+relationship d2125249-2672-53c8-9484-dbfa232b8fc8
+	fromColumn: fact_sales.product_key
+	toColumn: dim_product.product_key
+
+relationship b4def854-f1f8-9402-fb08-c38447167237
+	fromColumn: fact_sales.store_key
+	toColumn: dim_store.store_key
+
+relationship b7ca923f-692d-1eec-8baf-d038cdfa87e3
+	fromColumn: fact_sales.customer_key
+	toColumn: dim_customer.customer_key
+
+relationship b55ce3ec-7b20-e40a-ce43-5c7b80132841
+	fromColumn: fact_sales.currency_code
+	toColumn: dim_currency.currency_code

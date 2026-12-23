@@ -1,0 +1,343 @@
+/// Home table for every report measure (see powerbi/measures.dax).
+table _Measures
+
+	measure 'Net Sales' = SUM ( fact_sales[net_sales_usd] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Base
+
+	measure 'Gross Sales' = SUM ( fact_sales[gross_sales_usd] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Base
+
+	measure 'Discount Amount' = SUM ( fact_sales[discount_usd] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Base
+
+	measure COGS = SUM ( fact_sales[cogs_usd] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Base
+
+	measure 'Gross Profit' = SUM ( fact_sales[gross_profit_usd] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Base
+
+	measure Units = SUM ( fact_sales[quantity] )
+		formatString: #,0
+		displayFolder: Base
+
+	measure Orders = DISTINCTCOUNT ( fact_sales[order_key] )
+		formatString: #,0
+		displayFolder: Base
+
+	measure 'Order Lines' = COUNTROWS ( fact_sales )
+		formatString: #,0
+		displayFolder: Base
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Net Sales] )
+		formatString: 0.0%
+		displayFolder: Ratios
+
+	measure 'Discount Rate' = DIVIDE ( [Discount Amount], [Gross Sales] )
+		formatString: 0.0%
+		displayFolder: Ratios
+
+	measure AOV = DIVIDE ( [Net Sales], [Orders] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Ratios
+
+	measure 'Units per Order' = DIVIDE ( [Units], [Orders] )
+		formatString: #,0.00
+		displayFolder: Ratios
+
+	measure 'Units per Line' = DIVIDE ( [Units], [Order Lines] )
+		formatString: #,0.00
+		displayFolder: Ratios
+
+	measure 'Net Sales PY' = CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Time intelligence
+
+	measure 'Net Sales YoY' = [Net Sales] - [Net Sales PY]
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Time intelligence
+
+	measure 'Net Sales YoY %' = DIVIDE ( [Net Sales] - [Net Sales PY], [Net Sales PY] )
+		formatString: 0.0%
+		displayFolder: Time intelligence
+
+	measure 'Gross Profit PY' = CALCULATE ( [Gross Profit], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Time intelligence
+
+	measure 'Gross Profit YoY %' = DIVIDE ( [Gross Profit] - [Gross Profit PY], [Gross Profit PY] )
+		formatString: 0.0%
+		displayFolder: Time intelligence
+
+	measure 'Orders PY' = CALCULATE ( [Orders], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+		formatString: #,0
+		displayFolder: Time intelligence
+
+	measure 'Orders YoY %' = DIVIDE ( [Orders] - [Orders PY], [Orders PY] )
+		formatString: 0.0%
+		displayFolder: Time intelligence
+
+	measure 'AOV PY' = CALCULATE ( [AOV], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Time intelligence
+
+	measure 'Gross Margin % PY' = CALCULATE ( [Gross Margin %], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Time intelligence
+
+	measure 'Gross Margin Change pts' = [Gross Margin %] - [Gross Margin % PY]
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time intelligence
+
+	measure 'Net Sales PM' = CALCULATE ( [Net Sales], DATEADD ( dim_date[date], -1, MONTH ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Time intelligence
+
+	measure 'Net Sales MoM %' = DIVIDE ( [Net Sales] - [Net Sales PM], [Net Sales PM] )
+		formatString: 0.0%
+		displayFolder: Time intelligence
+
+	measure 'Net Sales YTD' = TOTALYTD ( [Net Sales], dim_date[date] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Time intelligence
+
+	measure 'Net Sales YTD PY' = CALCULATE ( [Net Sales YTD], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Time intelligence
+
+	measure 'Net Sales R12M' =
+			CALCULATE (
+			    [Net Sales],
+			    DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -12, MONTH )
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Time intelligence
+
+	measure 'Units PY' = CALCULATE ( [Units], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+		formatString: #,0
+		displayFolder: Price-volume-mix
+
+	measure 'PVM Price Effect' =
+			SUMX (
+			    FILTER ( VALUES ( dim_product[product_key] ), [Units] > 0 && [Units PY] > 0 ),
+			    [Units] * ( DIVIDE ( [Net Sales], [Units] ) - DIVIDE ( [Net Sales PY], [Units PY] ) )
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Price-volume-mix
+
+	measure 'PVM Volume Effect' =
+			VAR Cont = FILTER ( VALUES ( dim_product[product_key] ), [Units] > 0 && [Units PY] > 0 )
+			VAR Q1 = SUMX ( Cont, [Units] )
+			VAR Q0 = SUMX ( Cont, [Units PY] )
+			VAR P0 = DIVIDE ( SUMX ( Cont, [Net Sales PY] ), Q0 )
+			RETURN ( Q1 - Q0 ) * P0
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Price-volume-mix
+
+	measure 'PVM Mix Effect' =
+			VAR Cont = FILTER ( VALUES ( dim_product[product_key] ), [Units] > 0 && [Units PY] > 0 )
+			VAR Q1 = SUMX ( Cont, [Units] )
+			VAR P0 = DIVIDE ( SUMX ( Cont, [Net Sales PY] ), SUMX ( Cont, [Units PY] ) )
+			RETURN SUMX ( Cont, [Units] * DIVIDE ( [Net Sales PY], [Units PY] ) ) - Q1 * P0
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Price-volume-mix
+
+	measure 'PVM New Products' =
+			SUMX (
+			    FILTER ( VALUES ( dim_product[product_key] ), [Units] > 0 && NOT ( [Units PY] > 0 ) ),
+			    [Net Sales]
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Price-volume-mix
+
+	measure 'PVM Lost Products' =
+			- SUMX (
+			    FILTER ( VALUES ( dim_product[product_key] ), [Units PY] > 0 && NOT ( [Units] > 0 ) ),
+			    [Net Sales PY]
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Price-volume-mix
+
+	measure 'PVM Value' =
+			SWITCH (
+			    SELECTEDVALUE ( 'PVM Steps'[Step] ),
+			    "Price", [PVM Price Effect],
+			    "Volume", [PVM Volume Effect],
+			    "Mix", [PVM Mix Effect],
+			    "New products", [PVM New Products],
+			    "Lost products", [PVM Lost Products]
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Price-volume-mix
+
+	measure 'PVM Check (should be 0)' =
+			[Net Sales YoY]
+			    - ( [PVM Price Effect] + [PVM Volume Effect] + [PVM Mix Effect]
+			        + [PVM New Products] + [PVM Lost Products] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Price-volume-mix
+
+	measure 'Cumulative GP %' =
+			VAR CurrentGP = [Gross Profit]
+			VAR Products =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( VALUES ( dim_product[product_key] ), "@gp", [Gross Profit] ),
+			        REMOVEFILTERS ( dim_product )
+			    )
+			RETURN
+			    IF ( ISBLANK ( CurrentGP ), BLANK (),
+			        DIVIDE ( SUMX ( FILTER ( Products, [@gp] >= CurrentGP ), [@gp] ), SUMX ( Products, [@gp] ) ) )
+		formatString: 0.0%
+		displayFolder: Product contribution
+
+	measure 'ABC Class' =
+			VAR CurrentGP = [Gross Profit]
+			VAR Products =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( VALUES ( dim_product[product_key] ), "@gp", [Gross Profit] ),
+			        REMOVEFILTERS ( dim_product )
+			    )
+			VAR ShareAhead = DIVIDE ( SUMX ( FILTER ( Products, [@gp] > CurrentGP ), [@gp] ), SUMX ( Products, [@gp] ) )
+			RETURN
+			    IF ( ISBLANK ( CurrentGP ) || NOT HASONEVALUE ( dim_product[product_key] ), BLANK (),
+			        SWITCH ( TRUE (), ShareAhead < 0.80, "A", ShareAhead < 0.95, "B", "C" ) )
+		displayFolder: Product contribution
+
+	measure 'Products in Class A' =
+			VAR Products =
+			    FILTER (
+			        CALCULATETABLE (
+			            ADDCOLUMNS ( VALUES ( dim_product[product_key] ), "@gp", [Gross Profit] ),
+			            REMOVEFILTERS ( dim_product )
+			        ),
+			        NOT ISBLANK ( [@gp] )
+			    )
+			VAR Total = SUMX ( Products, [@gp] )
+			RETURN
+			    COUNTROWS (
+			        FILTER ( Products,
+			            VAR g = [@gp]
+			            RETURN DIVIDE ( SUMX ( FILTER ( Products, [@gp] > g ), [@gp] ), Total ) < 0.80 ) )
+		formatString: #,0
+		displayFolder: Product contribution
+
+	measure 'Products Sold' =
+			COUNTROWS (
+			    FILTER (
+			        CALCULATETABLE ( ADDCOLUMNS ( VALUES ( dim_product[product_key] ), "@gp", [Gross Profit] ),
+			            REMOVEFILTERS ( dim_product ) ),
+			        NOT ISBLANK ( [@gp] ) ) )
+		formatString: #,0
+		displayFolder: Product contribution
+
+	measure 'Class A Share of Products' = DIVIDE ( [Products in Class A], [Products Sold] )
+		formatString: 0.0%
+		displayFolder: Product contribution
+
+	measure 'GP Rank' =
+			VAR CurrentGP = [Gross Profit]
+			VAR Products =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( VALUES ( dim_product[product_key] ), "@gp", [Gross Profit] ),
+			        REMOVEFILTERS ( dim_product )
+			    )
+			RETURN
+			    IF ( ISBLANK ( CurrentGP ), BLANK (), COUNTROWS ( FILTER ( Products, [@gp] > CurrentGP ) ) + 1 )
+		formatString: #,0
+		displayFolder: Product contribution
+
+	measure 'Store Days Open in Period' =
+			VAR PeriodStart = MIN ( dim_date[date] )
+			VAR PeriodEnd = MIN ( MAX ( dim_date[date] ), CALCULATE ( MAX ( fact_sales[order_date] ), ALL ( fact_sales ) ) )
+			RETURN
+			    SUMX (
+			        VALUES ( dim_store[store_key] ),
+			        VAR O = CALCULATE ( MAX ( dim_store[open_date] ) )
+			        VAR C = CALCULATE ( MAX ( dim_store[close_date] ) )
+			        VAR S = MAX ( O, PeriodStart )
+			        VAR E = IF ( ISBLANK ( C ), PeriodEnd, MIN ( C, PeriodEnd ) )
+			        RETURN MAX ( 0, DATEDIFF ( S, E, DAY ) + 1 )
+			    )
+		formatString: #,0
+		displayFolder: Store productivity
+
+	measure 'Store Size m²' = MAX ( dim_store[square_meters] )
+		formatString: #,0
+		displayFolder: Store productivity
+
+	measure 'Annualised Sales per m²' =
+			VAR PeriodStart = MIN ( dim_date[date] )
+			VAR PeriodEnd = MIN ( MAX ( dim_date[date] ), CALCULATE ( MAX ( fact_sales[order_date] ), ALL ( fact_sales ) ) )
+			VAR Stores =
+			    ADDCOLUMNS (
+			        FILTER ( VALUES ( dim_store[store_key] ), CALCULATE ( MAX ( dim_store[square_meters] ) ) > 0 ),
+			        "@sales", [Net Sales],
+			        "@sqm", CALCULATE ( MAX ( dim_store[square_meters] ) ),
+			        "@days",
+			            VAR O = CALCULATE ( MAX ( dim_store[open_date] ) )
+			            VAR C = CALCULATE ( MAX ( dim_store[close_date] ) )
+			            VAR S = MAX ( O, PeriodStart )
+			            VAR E = IF ( ISBLANK ( C ), PeriodEnd, MIN ( C, PeriodEnd ) )
+			            RETURN MAX ( 0, DATEDIFF ( S, E, DAY ) + 1 )
+			    )
+			RETURN
+			    DIVIDE ( SUMX ( Stores, [@sales] ) * 365, SUMX ( Stores, [@sqm] * [@days] ) )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Store productivity
+
+	measure 'Net Sales Local' = IF ( HASONEVALUE ( dim_currency[currency_code] ), SUM ( fact_sales[net_sales_local] ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Currency
+
+	measure 'CC Net Sales' =
+			SUMX (
+			    VALUES ( dim_currency[currency_code] ),
+			    VAR LocalSales = [Net Sales Local]
+			    VAR RatePY =
+			        DIVIDE (
+			            CALCULATE ( [Net Sales Local], SAMEPERIODLASTYEAR ( dim_date[date] ) ),
+			            CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+			        )
+			    RETURN DIVIDE ( LocalSales, RatePY )
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Currency
+
+	measure 'CC Growth %' = IF ( ISBLANK ( [Net Sales PY] ), BLANK (), DIVIDE ( [CC Net Sales], [Net Sales PY] ) - 1 )
+		formatString: 0.0%
+		displayFolder: Currency
+
+	measure 'FX Impact pts' = [Net Sales YoY %] - [CC Growth %]
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Currency
+
+	measure 'Lines Below Cost' = CALCULATE ( [Order Lines], fact_sales[is_below_cost] = TRUE () ) + 0
+		formatString: #,0
+		displayFolder: Exceptions & labels
+
+	measure 'Selected Period Label' = "Year: " & IF ( HASONEVALUE ( dim_date[year] ), VALUES ( dim_date[year] ), "multiple" )
+		displayFolder: Exceptions & labels
+
+	measure 'Net Sales YoY Label' =
+			VAR v = [Net Sales YoY %]
+			RETURN IF ( ISBLANK ( v ), "n/a", FORMAT ( v, "+0.0%;-0.0%" ) & " vs PY" )
+		displayFolder: Exceptions & labels
+
+	column Placeholder
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+

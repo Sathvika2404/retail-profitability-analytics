@@ -1,0 +1,290 @@
+[
+  {
+    "id": "K01",
+    "measure": "Net Sales",
+    "expected": 218814471.708604,
+    "tolerance": 0.01,
+    "kind": "usd",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Net Sales]))"
+  },
+  {
+    "id": "K02",
+    "measure": "Gross Profit",
+    "expected": 122332211.290504,
+    "tolerance": 0.01,
+    "kind": "usd",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Gross Profit]))"
+  },
+  {
+    "id": "K03",
+    "measure": "Orders",
+    "expected": 93470.0,
+    "tolerance": 0.0,
+    "kind": "int",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Orders]))"
+  },
+  {
+    "id": "K04",
+    "measure": "Units",
+    "expected": 703621.0,
+    "tolerance": 0.0,
+    "kind": "int",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Units]))"
+  },
+  {
+    "id": "K05",
+    "measure": "Order Lines",
+    "expected": 223974.0,
+    "tolerance": 0.0,
+    "kind": "int",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Order Lines]))"
+  },
+  {
+    "id": "K06",
+    "measure": "Net Sales",
+    "expected": 29277489.58692,
+    "tolerance": 0.01,
+    "kind": "usd",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Net Sales], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K07",
+    "measure": "Gross Profit",
+    "expected": 16389172.35692,
+    "tolerance": 0.01,
+    "kind": "usd",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Gross Profit], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K08",
+    "measure": "Gross Margin %",
+    "expected": 0.5597874882087575,
+    "tolerance": 0.0001,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Gross Margin %], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K09",
+    "measure": "Orders",
+    "expected": 15709.0,
+    "tolerance": 0.0,
+    "kind": "int",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Orders], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K10",
+    "measure": "AOV",
+    "expected": 1863.739868032338,
+    "tolerance": 0.01,
+    "kind": "usd",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([AOV], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K11",
+    "measure": "Units per Order",
+    "expected": 7.514991406200267,
+    "tolerance": 0.01,
+    "kind": "num",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Units per Order], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K12",
+    "measure": "Discount Rate",
+    "expected": 0.05892558559417947,
+    "tolerance": 0.0001,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Discount Rate], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K13",
+    "measure": "Net Sales PY",
+    "expected": 31639690.92344,
+    "tolerance": 0.01,
+    "kind": "usd",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Net Sales PY], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K14",
+    "measure": "Net Sales YoY %",
+    "expected": -0.07465943147914822,
+    "tolerance": 0.0001,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Net Sales YoY %], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K15",
+    "measure": "Gross Profit YoY %",
+    "expected": -0.0739087773916981,
+    "tolerance": 0.0001,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Gross Profit YoY %], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K16",
+    "measure": "Orders YoY %",
+    "expected": -0.011950437134411018,
+    "tolerance": 0.0001,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Orders YoY %], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K17",
+    "measure": "Net Sales",
+    "expected": 10431630.0259,
+    "tolerance": 0.01,
+    "kind": "usd",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Net Sales], dim_date[year] = 2025, dim_product[category] = \"Computers\"))"
+  },
+  {
+    "id": "K18",
+    "measure": "Net Sales",
+    "expected": 16062749.9588,
+    "tolerance": 0.01,
+    "kind": "usd",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Net Sales], dim_date[year] = 2025, dim_store[channel] = \"Online\"))"
+  },
+  {
+    "id": "K19",
+    "measure": "Gross Margin %",
+    "expected": 0.5285034979331847,
+    "tolerance": 0.0001,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Gross Margin %], dim_date[year] IN {2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025}, fact_sales[discount_band] = \"3. 10–15%\"))"
+  },
+  {
+    "id": "K20",
+    "measure": "PVM Price Effect",
+    "expected": 1629.01,
+    "tolerance": 0.01,
+    "kind": "usd",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([PVM Price Effect], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K21",
+    "measure": "PVM Volume Effect",
+    "expected": -495854.88,
+    "tolerance": 0.01,
+    "kind": "usd",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([PVM Volume Effect], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K22",
+    "measure": "PVM Mix Effect",
+    "expected": -1880134.0,
+    "tolerance": 0.01,
+    "kind": "usd",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([PVM Mix Effect], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K23",
+    "measure": "PVM New Products",
+    "expected": 274320.79,
+    "tolerance": 0.01,
+    "kind": "usd",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([PVM New Products], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K24",
+    "measure": "PVM Lost Products",
+    "expected": -262162.24,
+    "tolerance": 0.01,
+    "kind": "usd",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([PVM Lost Products], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K25",
+    "measure": "PVM Check (should be 0)",
+    "expected": 0.0,
+    "tolerance": 0.01,
+    "kind": "usd",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([PVM Check (should be 0)], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K26",
+    "measure": "CC Growth %",
+    "expected": -0.071264,
+    "tolerance": 0.0001,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([CC Growth %], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K27",
+    "measure": "FX Impact pts",
+    "expected": -0.003395,
+    "tolerance": 0.0001,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([FX Impact pts], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K28",
+    "measure": "Net Sales Local",
+    "expected": 7863483.23,
+    "tolerance": 0.01,
+    "kind": "num",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Net Sales Local], dim_date[year] = 2025, dim_currency[currency_code] = \"EUR\"))"
+  },
+  {
+    "id": "K29",
+    "measure": "CC Growth %",
+    "expected": 0.1354,
+    "tolerance": 0.0001,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([CC Growth %], dim_date[year] = 2025, dim_currency[currency_code] = \"EUR\"))"
+  },
+  {
+    "id": "K30",
+    "measure": "Annualised Sales per m²",
+    "expected": 741.21,
+    "tolerance": 0.01,
+    "kind": "usd",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Annualised Sales per m²], dim_date[year] = 2025, dim_store[store_key] = 260))"
+  },
+  {
+    "id": "K31",
+    "measure": "Products in Class A",
+    "expected": 638.0,
+    "tolerance": 0.0,
+    "kind": "int",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Products in Class A], dim_date[year] = 2025))"
+  },
+  {
+    "id": "K32",
+    "measure": "Net Sales",
+    "expected": 3278457.09614,
+    "tolerance": 0.01,
+    "kind": "usd",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Net Sales], dim_date[year_month] = \"2025-12\"))"
+  },
+  {
+    "id": "K33",
+    "measure": "Net Sales MoM %",
+    "expected": 0.2408844302705806,
+    "tolerance": 0.0001,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Net Sales MoM %], dim_date[year_month] = \"2025-12\"))"
+  },
+  {
+    "id": "K34",
+    "measure": "Net Sales YTD",
+    "expected": 13811758.61162,
+    "tolerance": 0.01,
+    "kind": "usd",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Net Sales YTD], dim_date[year_month] = \"2025-06\"))"
+  },
+  {
+    "id": "K35",
+    "measure": "Net Sales R12M",
+    "expected": 29277489.58692,
+    "tolerance": 0.01,
+    "kind": "usd",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Net Sales R12M], dim_date[year_month] = \"2025-12\"))"
+  },
+  {
+    "id": "K36",
+    "measure": "Lines Below Cost",
+    "expected": 0.0,
+    "tolerance": 0.0,
+    "kind": "int",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Lines Below Cost]))"
+  }
+]

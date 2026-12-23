@@ -2,9 +2,9 @@
 
 **SQL · DuckDB · Python · Power BI (DAX, Power Query) · Dimensional modeling**
 
-An end-to-end analysis of ten years of multi-currency retail sales: a validated star schema, 13 analytical SQL queries, an automated test suite that re-derives the headline numbers independently, and an implementation kit for a native Power BI report.
+An end-to-end analysis of ten years of multi-currency retail sales: a validated star schema, 13 analytical SQL queries, an automated test suite that re-derives the headline numbers independently, and a **native Power BI report** (7 pages, 54 DAX measures) that reconciles to the SQL on all 36 KPI checks.
 
-> **Status:** the analysis and validation are complete. The **native Power BI report has not been built yet**: `powerbi/` contains the build kit and a KPI reconciliation checklist, and the report gets built and tested in Power BI Desktop. See [Project status](#project-status).
+> **Status:** analysis, validation and the native Power BI report are complete. The report was opened, refreshed and tested in Power BI Desktop 2.161; its DAX measures match the validated SQL on **36 / 36** reconciliation checks. See [Project status](#project-status).
 
 ---
 
@@ -22,6 +22,19 @@ What the analysis shows (2025 vs. 2024 unless stated):
 6. **Currency movement barely affected 2025.** Constant-currency growth was −7.1% vs. −7.5% reported. In 2022 a stronger dollar cut reported growth by 7.0 points.
 
 Recommendations are in [docs/08_recommendations.md](docs/08_recommendations.md). They're labeled as proposals to test, not as proven outcomes.
+
+## Dashboard (native Power BI)
+
+Screenshots from the Power BI Project in [`powerbi/RetailProfitability/`](powerbi/RetailProfitability/), taken in Power BI Desktop with the Year slicer on 2025.
+
+![Executive Overview: KPI cards, monthly net sales with a flat margin line, category and country views](powerbi/screenshots/01_executive_overview.jpg)
+
+| | |
+|---|---|
+| ![Profitability Drivers: price-volume-mix waterfall and discount-band margins](powerbi/screenshots/02_profitability_drivers.jpg) | ![Products & Pareto: top-50 products and cumulative profit share](powerbi/screenshots/03_products_pareto.jpg) |
+| ![Stores & Regions: country sales and the store size vs sales per m² scatter](powerbi/screenshots/04_stores_regions.jpg) | ![Currency: reported vs constant-currency growth](powerbi/screenshots/05_currency.jpg) |
+
+Pages: Executive Overview · Profitability Drivers (PVM waterfall) · Products & Pareto (ABC classes) · Stores & Regions · Currency · Product Detail (drill-through) · QA – Reconciliation (hidden). Open `RetailProfitability.pbip` in Power BI Desktop and click **Refresh**; the `DataFolder` parameter must point at your copy of `data/processed/`.
 
 ## Business problem
 
@@ -51,7 +64,7 @@ flowchart LR
   D & E -->|04_validation.sql| F{28 checks}
   F -->|pass| G[data/processed/*.parquet]
   F -->|pass| H[outputs/tables + results.json]
-  G --> I["Power BI model<br/>(powerbi/ kit)"]
+  G --> I["Power BI report<br/>(powerbi/RetailProfitability)"]
   H --> J[charts · docs · website]
   B -.->|independent pandas recompute| K[pytest suite]
   H -.-> K
@@ -71,7 +84,7 @@ flowchart LR
 | `python/run_pipeline.py` | Runs everything and exports Parquet, CSV and `results.json` |
 | `python/make_charts.py` | SVG/PNG charts from the outputs |
 | `tests/test_pipeline.py` | pytest: the SQL checks plus independent pandas recomputation from raw files |
-| `powerbi/` | Power BI build kit: M queries, DAX library, theme, model spec, wireframes, KPI reconciliation checklist, Service publishing guide |
+| `powerbi/` | Native Power BI Project (`RetailProfitability/`, TMDL model + PBIR report), the generator that builds it from the M queries and DAX library (`build_pbip.py`), theme, wireframes, KPI reconciliation (checks, runner, results), Service publishing guide |
 | `docs/` | Requirements, data dictionary, data quality, transformations, model, KPIs, findings, recommendations, limitations, testing |
 | `learning/` | Walkthrough, decisions, interview Q&A, exercises, skills checklist, pitches, resume bullets |
 | `outputs/` | Generated tables, charts and `results.json` (committed so results are reviewable without running anything) |
@@ -104,8 +117,8 @@ python -m pytest -q              # 9 tests
 |-------|--------|
 | AI-assisted development (SQL, Python, docs) | ✅ Complete |
 | Technical validation (SQL checks + independent pandas tests) | ✅ Complete: 28 checks, 9 tests |
-| Native Power BI report | ⏳ Not started. Build kit ready in `powerbi/` |
-| Power BI KPI reconciliation (DAX vs. SQL) | ⏳ Waiting on the native report |
+| Native Power BI report | ✅ Complete: 7 pages, opened and refreshed in Power BI Desktop 2.161 |
+| Power BI KPI reconciliation (DAX vs. SQL) | ✅ 36 / 36 checks pass ([checklist](powerbi/KPI_RECONCILIATION_CHECKLIST.md)) |
 | Independently demonstrated skills | ⏳ See [AUTHORSHIP.md](AUTHORSHIP.md) |
 | Approved for public publication | ⏳ Pending owner review |
 

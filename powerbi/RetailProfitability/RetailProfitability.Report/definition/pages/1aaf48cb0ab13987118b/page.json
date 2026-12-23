@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "1aaf48cb0ab13987118b",
+  "displayName": "Profitability Drivers",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "f2ac4ea092ac4f612f42",
+      "target": "a63f3eaa4092225abfc5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f2ac4ea092ac4f612f42",
+      "target": "f4a33dcb78b1891cd318",
+      "type": "NoFilter"
+    }
+  ]
+}

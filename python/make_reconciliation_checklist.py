@@ -87,6 +87,45 @@ rows = [
     ("K36", "Lines Below Cost", "No filters", v("SELECT COUNT(*) FROM fact_sales WHERE is_below_cost"), "int"),
 ]
 
+Y25 = ["dim_date[year] = 2025"]
+DAX_FILTERS = {
+    **{k: [] for k in ("K01", "K02", "K03", "K04", "K05", "K36")},
+    **{k: Y25 for k in ("K06", "K07", "K08", "K09", "K10", "K11", "K12", "K13", "K14", "K15", "K16",
+                        "K20", "K21", "K22", "K23", "K24", "K25", "K26", "K27", "K31")},
+    "K17": Y25 + ['dim_product[category] = "Computers"'],
+    "K18": Y25 + ['dim_store[channel] = "Online"'],
+    "K19": ["dim_date[year] IN {2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025}",
+            'fact_sales[discount_band] = "3. 10–15%"'],
+    "K28": Y25 + ['dim_currency[currency_code] = "EUR"'],
+    "K29": Y25 + ['dim_currency[currency_code] = "EUR"'],
+    "K30": Y25 + ["dim_store[store_key] = 260"],
+    "K32": ['dim_date[year_month] = "2025-12"'],
+    "K33": ['dim_date[year_month] = "2025-12"'],
+    "K34": ['dim_date[year_month] = "2025-06"'],
+    "K35": ['dim_date[year_month] = "2025-12"'],
+}
+TOL_NUM = {"usd": 0.01, "int": 0.0, "pct": 0.0001, "num": 0.01}
+
+# --- machine-readable checks for powerbi/reconciliation/run_checks.ps1
+import csv, json
+rec_dir = ROOT / "powerbi" / "reconciliation"
+rec_dir.mkdir(parents=True, exist_ok=True)
+checks = []
+for rid, measure, ctx, exp, kind in rows:
+    filt = DAX_FILTERS[rid]
+    args = "".join(", " + f for f in filt)
+    checks.append({"id": rid, "measure": measure, "expected": float(exp), "tolerance": TOL_NUM[kind], "kind": kind,
+                   "dax": f'EVALUATE ROW("v", CALCULATE([{measure}]{args}))'})
+(rec_dir / "checks.json").write_text(json.dumps(checks, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+results, meta = {}, {}
+res_file = rec_dir / "results.csv"
+if res_file.exists():
+    with res_file.open(encoding="utf-8-sig") as fh:
+        for r in csv.DictReader(fh):
+            results[r["id"]] = r
+            meta = {"date": r.get("run_at", ""), "version": r.get("pbi_version", "")}
+
 TOL = {"usd": "±0.01", "int": "exact", "pct": "±0.0001", "num": "±0.01"}
 fmt = {"usd": lambda x: f"{x:,.2f}", "int": lambda x: f"{x:,.0f}", "pct": lambda x: f"{x:.6f}", "num": lambda x: f"{x:,.4f}"}
 
@@ -99,20 +138,32 @@ lines = [
     "**Don't describe the report as validated until every row passes.**",
     "",
     "## How to run",
-    "1. Build the report following `BUILD_GUIDE.md` (model, relationships, measures).",
-    "2. Add a page named **QA – Reconciliation**, hidden from report consumers.",
-    "3. For each row, apply the filter context using slicers or the filter pane, put the measure in a **Card** "
-    "(or a table) and set its format to show **at least 6 decimals for ratios** and 2 for currency.",
-    "4. Type the DAX value in the *Power BI result* column and mark Pass if it's within tolerance.",
-    "5. Screenshot the QA page and save it as `powerbi/screenshots/qa_reconciliation.png`.",
+    "1. Open `powerbi/RetailProfitability/RetailProfitability.pbip` in Power BI Desktop and refresh.",
+    "2. Run `powershell -File powerbi/reconciliation/run_checks.ps1`. It connects to the model Power BI Desktop is "
+    "hosting, runs each check below as a DAX query (`reconciliation/checks.json`) and writes "
+    "`reconciliation/results.csv`.",
+    "3. Run `python python/make_reconciliation_checklist.py` again to fill in the results columns.",
+    "",
+    "You can also check any row by hand: apply the filter context with slicers and read the measure from a card.",
     "",
     "Ratios are shown as decimals (0.559787 = 55.9787%).",
     "",
     "| ID | Measure | Filter context | Expected (SQL) | Tolerance | Power BI result | Pass? |",
     "|----|---------|----------------|---------------:|-----------|-----------------|-------|",
 ]
+passed = failed = 0
 for rid, measure, ctx, exp, kind in rows:
-    lines.append(f"| {rid} | `{measure}` | {ctx} | {fmt[kind](exp)} | {TOL[kind]} |  |  |")
+    got, ok = "", ""
+    if rid in results and results[rid]["value"] not in ("", None):
+        val = float(results[rid]["value"])
+        good = abs(val - float(exp)) <= TOL_NUM[kind] + 1e-9
+        got, ok = fmt[kind](val), ("✅ Pass" if good else "❌ Fail")
+        passed += good
+        failed += not good
+    elif rid in results:
+        got, ok = "(blank)", "❌ Fail"
+        failed += 1
+    lines.append(f"| {rid} | `{measure}` | {ctx} | {fmt[kind](exp)} | {TOL[kind]} | {got} | {ok} |")
 lines += [
     "",
     "## Notes",
@@ -128,7 +179,9 @@ lines += [
     "",
     "| Date | Power BI Desktop version | Rows passed | Rows failed | Notes |",
     "|------|--------------------------|-------------|-------------|-------|",
-    "|      |                          |  / " + str(len(rows)) + " |             |       |",
+    (f"| {meta['date']} | {meta['version']} | {passed} / {len(rows)} | {failed} | Run by run_checks.ps1 "
+     "against the live model in Power BI Desktop |" if results else
+     "|      |                          |  / " + str(len(rows)) + " |             |       |"),
 ]
 out = ROOT / "powerbi" / "KPI_RECONCILIATION_CHECKLIST.md"
 out.write_text("\n".join(lines) + "\n", encoding="utf-8")

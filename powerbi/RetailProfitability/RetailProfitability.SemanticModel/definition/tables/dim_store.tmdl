@@ -1,0 +1,79 @@
+table dim_store
+
+	column store_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: store_key
+
+	column store_code
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: store_code
+
+	column channel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: channel
+
+	column country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: country
+
+	column country_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: country_code
+
+	column state_region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state_region
+
+	column store_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_name
+
+	column open_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: open_date
+
+	column close_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: close_date
+
+	column square_meters
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: square_meters
+
+	column status_raw
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status_raw
+
+	column store_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_status
+
+	column dq_status_inferred
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: dq_status_inferred
+
+	partition dim_store = m
+		mode: import
+		source =
+				// dim_store: source data/processed/dim_store.parquet (types are preserved from Parquet)
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_store.parquet"))
+				in
+				    Source
+

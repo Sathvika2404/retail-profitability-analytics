@@ -1,0 +1,21 @@
+table dim_currency
+
+	column currency_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: currency_code
+
+	column currency_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: currency_name
+
+	partition dim_currency = m
+		mode: import
+		source =
+				// dim_currency: source data/processed/dim_currency.parquet (types are preserved from Parquet)
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_currency.parquet"))
+				in
+				    Source
+

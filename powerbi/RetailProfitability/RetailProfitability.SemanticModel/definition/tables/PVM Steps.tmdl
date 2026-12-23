@@ -1,0 +1,24 @@
+/// Disconnected table that orders the price-volume-mix waterfall.
+table 'PVM Steps'
+
+	column Step
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Step
+		sortByColumn: Sort
+
+	column Sort
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Sort
+
+	partition 'PVM Steps' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Step = text, Sort = Int64.Type],
+				        {{"Price", 1}, {"Volume", 2}, {"Mix", 3}, {"New products", 4}, {"Lost products", 5}})
+				in
+				    Source
+

@@ -3,8 +3,8 @@
 // Create a blank table named _Measures (Enter data ▸ empty ▸ name it) and add each
 // measure below to it. Suggested display folders are given in [brackets].
 //
-// STATUS: syntax-reviewed, NOT yet executed in Power BI Desktop. Validate every
-// measure with KPI_RECONCILIATION_CHECKLIST.md before relying on it.
+// These measures are loaded into the native report (powerbi/RetailProfitability/) by
+// powerbi/build_pbip.py. Validate them with KPI_RECONCILIATION_CHECKLIST.md.
 // Each measure mirrors a SQL definition in sql/03_analysis (named in comments).
 // =============================================================================
 
@@ -25,6 +25,7 @@ Gross Margin % = DIVIDE ( [Gross Profit], [Net Sales] )
 Discount Rate = DIVIDE ( [Discount Amount], [Gross Sales] )
 AOV = DIVIDE ( [Net Sales], [Orders] )
 Units per Order = DIVIDE ( [Units], [Orders] )
+Units per Line = DIVIDE ( [Units], [Order Lines] )
 
 // ---------------------------------------------------------------- [3 Time intelligence]
 // Requires dim_date marked as the date table and related to fact_sales[order_date_key].
@@ -87,31 +88,84 @@ PVM Lost Products =
         [Net Sales PY]
     )
 
+// Waterfall helper: pairs with the disconnected 'PVM Steps' table.
+PVM Value =
+    SWITCH (
+        SELECTEDVALUE ( 'PVM Steps'[Step] ),
+        "Price", [PVM Price Effect],
+        "Volume", [PVM Volume Effect],
+        "Mix", [PVM Mix Effect],
+        "New products", [PVM New Products],
+        "Lost products", [PVM Lost Products]
+    )
+
 PVM Check (should be 0) =
     [Net Sales YoY]
         - ( [PVM Price Effect] + [PVM Volume Effect] + [PVM Mix Effect]
             + [PVM New Products] + [PVM Lost Products] )
 
 // ---------------------------------------------------------------- [5 Product contribution]
-// Cumulative share of gross profit for the product in the current row, ranked across
-// the products visible in the visual (ALLSELECTED). Ties share a position.
+// Mirrors a07: products are ranked by gross profit across ALL products in the current
+// date / store / customer context (product slicers and visual Top-N filters don't change
+// the ranking universe, so a Top-50 Pareto chart still shows true cumulative shares).
 Cumulative GP % =
     VAR CurrentGP = [Gross Profit]
     VAR Products =
-        ADDCOLUMNS ( ALLSELECTED ( dim_product[product_key] ), "@gp", [Gross Profit] )
+        CALCULATETABLE (
+            ADDCOLUMNS ( VALUES ( dim_product[product_key] ), "@gp", [Gross Profit] ),
+            REMOVEFILTERS ( dim_product )
+        )
     RETURN
-        DIVIDE ( SUMX ( FILTER ( Products, [@gp] >= CurrentGP ), [@gp] ), SUMX ( Products, [@gp] ) )
+        IF ( ISBLANK ( CurrentGP ), BLANK (),
+            DIVIDE ( SUMX ( FILTER ( Products, [@gp] >= CurrentGP ), [@gp] ), SUMX ( Products, [@gp] ) ) )
 
 ABC Class =
-    VAR CumBefore = [Cumulative GP %] - DIVIDE ( [Gross Profit], CALCULATE ( [Gross Profit], ALLSELECTED ( dim_product[product_key] ) ) )
+    VAR CurrentGP = [Gross Profit]
+    VAR Products =
+        CALCULATETABLE (
+            ADDCOLUMNS ( VALUES ( dim_product[product_key] ), "@gp", [Gross Profit] ),
+            REMOVEFILTERS ( dim_product )
+        )
+    VAR ShareAhead = DIVIDE ( SUMX ( FILTER ( Products, [@gp] > CurrentGP ), [@gp] ), SUMX ( Products, [@gp] ) )
     RETURN
-        IF ( ISBLANK ( [Gross Profit] ), BLANK (),
-            SWITCH ( TRUE (), CumBefore < 0.80, "A", CumBefore < 0.95, "B", "C" ) )
+        IF ( ISBLANK ( CurrentGP ) || NOT HASONEVALUE ( dim_product[product_key] ), BLANK (),
+            SWITCH ( TRUE (), ShareAhead < 0.80, "A", ShareAhead < 0.95, "B", "C" ) )
 
 Products in Class A =
-    COUNTROWS ( FILTER ( VALUES ( dim_product[product_key] ), [ABC Class] = "A" ) )
+    VAR Products =
+        FILTER (
+            CALCULATETABLE (
+                ADDCOLUMNS ( VALUES ( dim_product[product_key] ), "@gp", [Gross Profit] ),
+                REMOVEFILTERS ( dim_product )
+            ),
+            NOT ISBLANK ( [@gp] )
+        )
+    VAR Total = SUMX ( Products, [@gp] )
+    RETURN
+        COUNTROWS (
+            FILTER ( Products,
+                VAR g = [@gp]
+                RETURN DIVIDE ( SUMX ( FILTER ( Products, [@gp] > g ), [@gp] ), Total ) < 0.80 ) )
 
-GP Rank = RANKX ( ALLSELECTED ( dim_product[product_key] ), [Gross Profit], , DESC, DENSE )
+Products Sold =
+    COUNTROWS (
+        FILTER (
+            CALCULATETABLE ( ADDCOLUMNS ( VALUES ( dim_product[product_key] ), "@gp", [Gross Profit] ),
+                REMOVEFILTERS ( dim_product ) ),
+            NOT ISBLANK ( [@gp] ) ) )
+
+Class A Share of Products = DIVIDE ( [Products in Class A], [Products Sold] )
+
+// Competition rank (1 + products with more gross profit), like SQL RANK().
+GP Rank =
+    VAR CurrentGP = [Gross Profit]
+    VAR Products =
+        CALCULATETABLE (
+            ADDCOLUMNS ( VALUES ( dim_product[product_key] ), "@gp", [Gross Profit] ),
+            REMOVEFILTERS ( dim_product )
+        )
+    RETURN
+        IF ( ISBLANK ( CurrentGP ), BLANK (), COUNTROWS ( FILTER ( Products, [@gp] > CurrentGP ) ) + 1 )
 
 // ---------------------------------------------------------------- [6 Store productivity]
 // Mirrors a08: net sales × 365 ÷ (m² × days open within the selected period).
@@ -129,6 +183,8 @@ Store Days Open in Period =
             VAR E = IF ( ISBLANK ( C ), PeriodEnd, MIN ( C, PeriodEnd ) )
             RETURN MAX ( 0, DATEDIFF ( S, E, DAY ) + 1 )
         )
+
+Store Size m² = MAX ( dim_store[square_meters] )
 
 Annualised Sales per m² =
     VAR PeriodStart = MIN ( dim_date[date] )
@@ -150,7 +206,8 @@ Annualised Sales per m² =
 
 // ---------------------------------------------------------------- [7 Currency]
 // Mirrors a09. Local-currency sales are only meaningful with ONE currency in context.
-Net Sales Local = SUM ( fact_sales[net_sales_local] )
+// BLANK unless exactly one currency is in context: summing EUR and USD amounts is meaningless.
+Net Sales Local = IF ( HASONEVALUE ( dim_currency[currency_code] ), SUM ( fact_sales[net_sales_local] ) )
 
 CC Net Sales =
     SUMX (
@@ -164,7 +221,7 @@ CC Net Sales =
         RETURN DIVIDE ( LocalSales, RatePY )
     )
 
-CC Growth % = DIVIDE ( [CC Net Sales], [Net Sales PY] ) - 1
+CC Growth % = IF ( ISBLANK ( [Net Sales PY] ), BLANK (), DIVIDE ( [CC Net Sales], [Net Sales PY] ) - 1 )
 FX Impact pts = [Net Sales YoY %] - [CC Growth %]
 
 // ---------------------------------------------------------------- [8 Exceptions & labels]
