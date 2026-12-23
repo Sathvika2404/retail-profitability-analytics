@@ -36,6 +36,9 @@ SELECT * FROM (
              WHERE s.quantity <> r.quantity OR s.net_price_usd <> r.net_price_usd
                 OR s.unit_price_usd <> r.unit_price_usd OR s.unit_cost_usd <> r.unit_cost_usd
                 OR s.product_key <> r.product_key)
+    UNION ALL SELECT 'every sales line exists in order rows and vice versa', 'error',
+           (SELECT (SELECT COUNT(*) FROM stg_sales s ANTI JOIN stg_order_rows r USING (order_key, line_number))
+                 + (SELECT COUNT(*) FROM stg_order_rows r ANTI JOIN stg_sales s USING (order_key, line_number)))
     UNION ALL SELECT 'sales lines match order header (date, customer, store, currency)', 'error',
            (SELECT COUNT(*) FROM stg_sales s JOIN stg_orders o USING (order_key)
              WHERE s.order_date <> o.order_date OR s.customer_key <> o.customer_key
@@ -61,6 +64,8 @@ SELECT * FROM (
     UNION ALL SELECT 'DQ store has close date but blank status (inferred Closed)', 'warn',
            (SELECT COUNT(*) FROM dim_store WHERE dq_status_inferred)
     -- ---------- metric reconciliation
+    UNION ALL SELECT 'discounts above 15% (outside documented bands; review band edges)', 'warn',
+           (SELECT COUNT(*) FROM fact_sales WHERE ROUND(discount_pct, 6) > 0.15)
     UNION ALL SELECT 'gross sales - discounts = net sales (to the cent)', 'error',
            (SELECT (ABS(SUM(gross_sales_usd) - SUM(discount_usd) - SUM(net_sales_usd)) > 0.01)::INT FROM fact_sales)
     UNION ALL SELECT 'net sales - COGS = gross profit (to the cent)', 'error',

@@ -5,7 +5,7 @@
 | Layer | Tool | What it proves | Status |
 |-------|------|----------------|--------|
 | Source integrity | SHA-256 in `etl/download_data.py` | The input is the published release, unmodified | ✅ |
-| Data quality | `sql/04_validation.sql` (26 checks) | Keys, integrity, consistency, validity, FX accuracy | ✅ 25 pass, 1 documented warning |
+| Data quality | `sql/04_validation.sql` (28 checks) | Keys, integrity, consistency, validity, FX accuracy | ✅ 27 pass, 1 documented warning |
 | Metric reconciliation | `sql/04_validation.sql` | Gross − discounts = net; net − COGS = GP; yearly and monthly totals = fact; PVM sums to Δ; Pareto ends at 100%; USD FX impact = 0 | ✅ |
 | Independent recomputation | `tests/test_pipeline.py` (pytest, 9 tests) | Totals, yearly KPIs, AOV, YoY, discount bands, PVM 2025, Pareto A count and constant-currency growth all match a **pandas** computation from the **raw CSVs** | ✅ 9 / 9 |
 | Privacy | pytest | No personal customer attributes in the model | ✅ |
@@ -14,7 +14,7 @@
 ## Latest run
 
 ```
-python python/run_pipeline.py  →  Validation: 25 passed, 1 warnings (documented), 0 errors
+python python/run_pipeline.py  →  Validation: 27 passed, 1 warnings (documented), 0 errors
 python -m pytest -q            →  9 passed
 ```
 

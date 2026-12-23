@@ -309,8 +309,8 @@ product_key,product_name,category,subcategory,net_sales_2024,net_sales_2025,net_
 3,Contoso 1G MP3 Player E100 White,Audio,MP4&MP3,317.84,573.98,0.805847,0.458514,0.0909,C,false,true,true,2,Watch
 942,SV PCI Network Adapter E904 Silver,Computers,Computers Accessories,309.05,584.92,0.892663,0.450951,0.185,C,false,true,true,2,Watch
 2252,WWI Desk Lamp E130 Silver,Home Appliances,Lamps,558.05,630.81,0.130372,0.418458,0.0787,C,false,true,true,2,Watch
-1917,Fabrikam Refrigerator 9.7CuFt M5600 Green,Home Appliances,Refrigerators,4644.06,493.00,-0.893843,0.540142,0.7867,C,true,false,true,2,Watch
 1977,Litware Refrigerator 9.7CuFt M560 Orange,Home Appliances,Refrigerators,1750.15,493.00,-0.71831,0.540142,0.7867,C,true,false,true,2,Watch
+1917,Fabrikam Refrigerator 9.7CuFt M5600 Green,Home Appliances,Refrigerators,4644.06,493.00,-0.893843,0.540142,0.7867,C,true,false,true,2,Watch
 1382,Contoso Single-line phones E10 Grey,Cell phones,Home & Office Phones,495.80,567.33,0.144268,0.470663,0.1648,C,false,true,true,2,Watch
 2162,Adventure Works Coffee Maker 5C E090 Grey,Home Appliances,Coffee Machines,1209.88,573.65,-0.525862,0.470339,0.4348,C,true,false,true,2,Watch
 819,Contoso Laptop Cooling Hub notebook fan with 4 ports USB hub E80 Grey,Computers,Computers Accessories,536.71,623.71,0.162117,0.438012,0.035,C,false,true,true,2,Watch

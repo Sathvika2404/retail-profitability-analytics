@@ -522,7 +522,7 @@
       "mix_effect": 860723.04,
       "new_product_effect": 498758.4,
       "lost_product_effect": -450276.78,
-      "reconciliation_residual": -0.0,
+      "reconciliation_residual": 0.0,
       "new_products": 197,
       "lost_products": 170
     },
@@ -552,7 +552,7 @@
       "mix_effect": 1132935.25,
       "new_product_effect": 629957.53,
       "lost_product_effect": -37064.52,
-      "reconciliation_residual": 0.0,
+      "reconciliation_residual": -0.0,
       "new_products": 136,
       "lost_products": 22
     },
@@ -582,7 +582,7 @@
       "mix_effect": -1880134.0,
       "new_product_effect": 274320.79,
       "lost_product_effect": -262162.24,
-      "reconciliation_residual": -0.0,
+      "reconciliation_residual": 0.0,
       "new_products": 53,
       "lost_products": 66
     }
@@ -931,6 +931,11 @@
       "failures": 0
     },
     {
+      "check_name": "every sales line exists in order rows and vice versa",
+      "severity": "error",
+      "failures": 0
+    },
+    {
       "check_name": "sales lines match order header (date, customer, store, currency)",
       "severity": "error",
       "failures": 0
@@ -969,6 +974,11 @@
       "check_name": "DQ store has close date but blank status (inferred Closed)",
       "severity": "warn",
       "failures": 1
+    },
+    {
+      "check_name": "discounts above 15% (outside documented bands; review band edges)",
+      "severity": "warn",
+      "failures": 0
     },
     {
       "check_name": "gross sales - discounts = net sales (to the cent)",

@@ -10,12 +10,12 @@ An end-to-end analysis of ten years of multi-currency retail sales: a validated 
 
 ## Executive summary
 
-Contoso, a fictional consumer-electronics retailer, sells through 73 physical stores in 8 countries and an online store, in 5 currencies. Net sales peaked at **$43.8M in 2023**, then fell **27.8% in 2024** and another **7.5% in 2025, to $29.3M**. Gross margin stayed between **55.8% and 56.1% in every year**, so the decline is a revenue problem, not a margin problem.
+Contoso, a fictional consumer-electronics retailer, has operated 73 physical stores in 8 countries over the period (57 open in 2025) plus an online store, selling in 5 currencies. Net sales peaked at **$43.8M in 2023**, then fell **27.8% in 2024** and another **7.5% in 2025, to $29.3M**. Gross margin stayed between **55.8% and 56.1% in every year**, so the decline is a revenue problem, not a margin problem.
 
 What the analysis shows (2025 vs. 2024 unless stated):
 
-1. **Product mix drove most of the 2025 decline.** A price–volume–mix bridge attributes **−$1.88M of the −$2.36M change to mix**: customers shifted toward lower-priced products. Volume contributed −$0.50M and like-for-like price was flat. Average order value fell 6.3%, to $1,864, while order count fell only 1.2%.
-2. **Deeper discounts go with lower margins but not with bigger baskets.** Across 2017–2025, lines discounted 10–15% earned a 52.9% gross margin, against 58.4% for undiscounted lines. Units per line were essentially identical (3.13–3.15) in every discount band. This is an association in historical data, not proof of what discounts cause.
+1. **Product mix drove most of the 2025 decline.** A price–volume–mix bridge attributes **−$1.88M of the −$2.36M change to mix**: the sales mix shifted toward lower-priced products. Volume contributed −$0.50M and like-for-like price was flat. Average order value fell 6.3%, to $1,864, while order count fell only 1.2%.
+2. **Deeper discounts go with lower margins, with no difference in units per line.** Across 2017–2025, lines discounted 10–15% earned a 52.9% gross margin, against 58.4% for undiscounted lines. Units per line were essentially identical (3.13–3.15) in every discount band. This is an association in historical data, not proof of what discounts cause.
 3. **Profit is concentrated.** 26% of products sold in 2025 (638 of 2,448) produced 80% of gross profit. 48% of products produced only 5%.
 4. **Online is the largest and weakest channel.** Online is 54.9% of 2025 sales but fell 18.0%. US stores fell 9.9%. Every other country's stores grew, with Germany up 49.6%.
 5. **Store productivity varies widely.** Annualised net sales per m² ranged from $56 to $741 across 57 stores, with a median of $168. The three least productive stores are all large-format (2,000–3,500 m²).
@@ -48,7 +48,7 @@ flowchart LR
   B -->|01_staging.sql| C[stg_* typed tables]
   C -->|02_model.sql| D[(Star schema<br/>fact_sales + 5 dims)]
   D -->|03_analysis/*.sql| E[13 analysis tables]
-  D & E -->|04_validation.sql| F{26 checks}
+  D & E -->|04_validation.sql| F{28 checks}
   F -->|pass| G[data/processed/*.parquet]
   F -->|pass| H[outputs/tables + results.json]
   G --> I["Power BI model<br/>(powerbi/ kit)"]
@@ -67,7 +67,7 @@ flowchart LR
 | `sql/01_staging.sql` | Typed staging tables, with personal attributes dropped |
 | `sql/02_model.sql` | Star schema |
 | `sql/03_analysis/` | `a01`–`a12`: one file per business question |
-| `sql/04_validation.sql` | 26 data-quality and reconciliation checks |
+| `sql/04_validation.sql` | 28 data-quality and reconciliation checks |
 | `python/run_pipeline.py` | Runs everything and exports Parquet, CSV and `results.json` |
 | `python/make_charts.py` | SVG/PNG charts from the outputs |
 | `tests/test_pipeline.py` | pytest: the SQL checks plus independent pandas recomputation from raw files |
@@ -78,21 +78,21 @@ flowchart LR
 
 ## Reproduce
 
-Requires Python 3.12.
+Requires Python 3.12 or 3.13.
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python etl/download_data.py      # ~10 MB, verified by SHA-256
-python python/run_pipeline.py    # builds build/retail.duckdb, runs 26 checks
+python python/run_pipeline.py    # builds build/retail.duckdb, runs 28 checks
 python python/make_charts.py
 python -m pytest -q              # 9 tests
 ```
 
 ## Validation
 
-- **26 SQL checks** (`sql/04_validation.sql`): 25 pass and 1 documented data-quality warning. That warning is one store with a close date but a blank status, which is inferred as Closed.
+- **28 SQL checks** (`sql/04_validation.sql`): 27 pass and 1 documented data-quality warning. That warning is one store with a close date but a blank status, which is inferred as Closed.
   - Checks cover keys, referential integrity, header/line consistency, exchange rates against the FX table, store open dates, and totals that reconcile to the cent.
   - The price–volume–mix effects sum exactly to the change in net sales.
 - **9 pytest tests:** headline KPIs are recomputed **in pandas directly from the raw CSVs** and must match SQL to the cent. This caught a real bug during development: the source prices carry 6 decimal places, and an early 4-decimal staging type silently dropped $0.53 and shifted discount-band boundaries.
@@ -103,7 +103,7 @@ python -m pytest -q              # 9 tests
 | Stage | Status |
 |-------|--------|
 | AI-assisted development (SQL, Python, docs) | ✅ Complete |
-| Technical validation (SQL checks + independent pandas tests) | ✅ Complete: 26 checks, 9 tests |
+| Technical validation (SQL checks + independent pandas tests) | ✅ Complete: 28 checks, 9 tests |
 | Native Power BI report | ⏳ Not started. Build kit ready in `powerbi/` |
 | Power BI KPI reconciliation (DAX vs. SQL) | ⏳ Waiting on the native report |
 | Independently demonstrated skills | ⏳ See [AUTHORSHIP.md](AUTHORSHIP.md) |

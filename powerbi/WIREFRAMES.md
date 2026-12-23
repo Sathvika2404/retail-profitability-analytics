@@ -58,7 +58,7 @@ Canvas: 16:9 (1280 × 720). The page background is `#F5F7FA` from the theme. Eve
 ## Page 4: Stores & Regions
 **Question:** which stores and countries perform, fairly measured?
 - A filled map or bar of `[Net Sales]` by `dim_store[country]`.
-- A scatter: X = `dim_store[square_meters]` (Don't summarize), Y = `[Annualised Sales per m²]`, Details = `dim_store[store_name]`, size = `[Net Sales]`. This shows the size effect (r ≈ −0.59).
+- A scatter: X = `dim_store[square_meters]` (Don't summarize), Y = `[Annualised Sales per m²]`, Details = `dim_store[store_name]`, size = `[Net Sales]`. This shows the size effect (r ≈ −0.59; largely mechanical, since size is the ratio's denominator).
 - A table: store, country, m², `[Net Sales]`, `[Annualised Sales per m²]`, `[Gross Margin %]`, `[Net Sales YoY %]`.
 - Page filter: `dim_store[channel] = Physical store`. **Drill-through** to *Store Detail*.
 

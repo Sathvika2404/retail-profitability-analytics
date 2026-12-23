@@ -9,7 +9,7 @@
 | 5 | `01_staging.sql` | Drop personal customer attributes | Data minimisation |
 | 6 | `02_model.sql` | Build dimensions: channel, cleaned `store_status`, `dq_status_inferred`, `age_band`, date sort keys, `is_full_sales_year` | Business-friendly attributes; partial-year flag |
 | 7 | `02_model.sql` | Build `fact_sales` at line grain with derived measures: gross sales, discount, net sales, COGS, gross profit, discount %, local-currency sales, delivery days, below-cost flag | Measures computed once and consistently, not separately in each report |
-| 8 | `04_validation.sql` | 26 checks; the run fails on any `error` | Quality gate |
+| 8 | `04_validation.sql` | 28 checks; the run fails on any `error` | Quality gate |
 | 9 | `run_pipeline.py` | Export the star schema to Parquet (ZSTD) and analysis tables to CSV | Power BI imports Parquet natively; CSV for review |
 
 ## Design choices

@@ -119,7 +119,7 @@ GP Rank = RANKX ( ALLSELECTED ( dim_product[product_key] ), [Gross Profit], , DE
 // space- and time-weighted aggregate (not the median of stores).
 Store Days Open in Period =
     VAR PeriodStart = MIN ( dim_date[date] )
-    VAR PeriodEnd = MAX ( dim_date[date] )
+    VAR PeriodEnd = MIN ( MAX ( dim_date[date] ), CALCULATE ( MAX ( fact_sales[order_date] ), ALL ( fact_sales ) ) )
     RETURN
         SUMX (
             VALUES ( dim_store[store_key] ),
@@ -132,7 +132,7 @@ Store Days Open in Period =
 
 Annualised Sales per m² =
     VAR PeriodStart = MIN ( dim_date[date] )
-    VAR PeriodEnd = MAX ( dim_date[date] )
+    VAR PeriodEnd = MIN ( MAX ( dim_date[date] ), CALCULATE ( MAX ( fact_sales[order_date] ), ALL ( fact_sales ) ) )
     VAR Stores =
         ADDCOLUMNS (
             FILTER ( VALUES ( dim_store[store_key] ), CALCULATE ( MAX ( dim_store[square_meters] ) ) > 0 ),
@@ -168,7 +168,7 @@ CC Growth % = DIVIDE ( [CC Net Sales], [Net Sales PY] ) - 1
 FX Impact pts = [Net Sales YoY %] - [CC Growth %]
 
 // ---------------------------------------------------------------- [8 Exceptions & labels]
-Lines Below Cost = CALCULATE ( [Order Lines], fact_sales[is_below_cost] = TRUE () )
+Lines Below Cost = CALCULATE ( [Order Lines], fact_sales[is_below_cost] = TRUE () ) + 0
 
 Selected Period Label =
     "Year: " & IF ( HASONEVALUE ( dim_date[year] ), VALUES ( dim_date[year] ), "multiple" )

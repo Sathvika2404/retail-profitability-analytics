@@ -52,7 +52,7 @@ The source is SQLBI Contoso V2, CSV, 100K-order tier (MIT). The model is built b
 | a02_monthly_trend | month | MoM / YoY trend |
 | a03_category_performance | category | 2025 vs 2024 by category |
 | a04_regional_performance | selling country / Online | 2025 vs 2024 by region |
-| a05_discount_depth | discount band | Margin and basket by discount depth |
+| a05_discount_depth | discount band | Margin and units per line by discount depth |
 | a05b_discount_depth_by_category | category × band | The same, controlling for category |
 | a06_price_volume_mix | year pair | Revenue bridge |
 | a07_product_pareto | product | 2025 profit contribution, ABC class |

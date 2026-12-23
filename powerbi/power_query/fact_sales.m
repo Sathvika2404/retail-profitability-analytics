@@ -18,6 +18,7 @@ let
                     if [discount_pct] = 0 then "0. No discount"
                     else if [discount_pct] <= 0.05 then "1. 0–5%"
                     else if [discount_pct] <= 0.10 then "2. 5–10%"
-                    else "3. 10–15%", type text)
+                    else if [discount_pct] <= 0.15 then "3. 10–15%"
+                    else "4. Over 15%", type text)
 in
     WithBand

@@ -6,7 +6,8 @@ WITH lines AS (
            CASE WHEN f.discount_pct = 0      THEN '0. No discount'
                 WHEN f.discount_pct <= 0.05  THEN '1. 0–5%'
                 WHEN f.discount_pct <= 0.10  THEN '2. 5–10%'
-                ELSE                               '3. 10–15%' END AS discount_band
+                WHEN f.discount_pct <= 0.15  THEN '3. 10–15%'
+                ELSE                               '4. Over 15%' END AS discount_band
     FROM fact_sales f
     JOIN dim_product p USING (product_key)
     JOIN dim_date d ON d.date_key = f.order_date_key
