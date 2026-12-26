@@ -1,6 +1,6 @@
 -- =============================================================================
 -- 01_staging.sql — typed staging layer over the raw Contoso CSV files
--- Engine: DuckDB (ANSI SQL; Snowflake/T-SQL differences noted in learning/)
+-- Engine: DuckDB (ANSI SQL; Snowflake/T-SQL differences noted in docs/11_technical_decisions.md)
 -- The pipeline replaces {raw} with the absolute path to data/raw.
 -- Staging rules: explicit types, trimmed text, snake_case names, no business logic.
 -- =============================================================================

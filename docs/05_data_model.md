@@ -53,4 +53,4 @@ erDiagram
 Order-level attributes (date, store, customer, currency) are identical on every line of an order (validated), so they're carried on the line fact. AOV is computed as net sales ÷ distinct orders. A header fact would add a second fact table and a bridge without answering any extra question.
 
 ## Pipeline architecture
-See the flowchart in the [README](../README.md#architecture). DuckDB is used as an embedded analytical engine: no server, and the SQL ports directly to Snowflake or SQL Server. Dialect notes are in `learning/02_technical_decisions.md`.
+See the flowchart in the [README](../README.md#architecture). DuckDB is used as an embedded analytical engine: no server, and the SQL ports directly to Snowflake or SQL Server. Dialect notes are in [11_technical_decisions.md](11_technical_decisions.md).

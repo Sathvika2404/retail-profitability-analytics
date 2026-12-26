@@ -86,7 +86,6 @@ flowchart LR
 | `tests/test_pipeline.py` | pytest: the SQL checks plus independent pandas recomputation from raw files |
 | `powerbi/` | Native Power BI Project (`RetailProfitability/`, TMDL model + PBIR report), the generator that builds it from the M queries and DAX library (`build_pbip.py`), theme, wireframes, KPI reconciliation (checks, runner, results), Service publishing guide |
 | `docs/` | Requirements, data dictionary, data quality, transformations, model, KPIs, findings, recommendations, limitations, testing |
-| `learning/` | Walkthrough, decisions, interview Q&A, exercises, skills checklist, pitches, resume bullets |
 | `outputs/` | Generated tables, charts and `results.json` (committed so results are reviewable without running anything) |
 
 ## Reproduce
@@ -115,16 +114,10 @@ python -m pytest -q              # 9 tests
 
 | Stage | Status |
 |-------|--------|
-| AI-assisted development (SQL, Python, docs) | ✅ Complete |
 | Technical validation (SQL checks + independent pandas tests) | ✅ Complete: 28 checks, 9 tests |
 | Native Power BI report | ✅ Complete: 7 pages, opened and refreshed in Power BI Desktop 2.161 |
 | Power BI KPI reconciliation (DAX vs. SQL) | ✅ 36 / 36 checks pass ([checklist](powerbi/KPI_RECONCILIATION_CHECKLIST.md)) |
-| Independently demonstrated skills | ⏳ See [AUTHORSHIP.md](AUTHORSHIP.md) |
-| Approved for public publication | ⏳ Pending owner review |
 
-## Authorship
-
-This project was developed with AI assistance. [AUTHORSHIP.md](AUTHORSHIP.md) records which parts were AI-assisted and which have been independently rebuilt and verified by the author.
 
 ## License
 
